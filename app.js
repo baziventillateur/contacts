@@ -1,5 +1,5 @@
 /* Contacts — appli de contacts centralisés (Supabase, espace crm du projet Malino) */
-const APP_VERSION = '1.19.0';
+const APP_VERSION = '1.20.0';
 const SHEET_URL = 'https://claude.ai/artifact/8CDf2v6LQcaRbUFmUVi4St'; // copie « Prospects PaceApp » (la base Contacts reste la référence)
 const SB_URL = 'https://fcfkfuqzgsmckkxqfwuo.supabase.co';
 const SB_KEY = 'sb_publishable_a3SNrQOSCH20T5sKsJxuAA_s7H4yCSR';
@@ -1670,12 +1670,13 @@ async function seqCard(d, slug, data) {
     : e0 ? `<button type="button" class="sqr" data-st="${e0.id}">${jb(0)}<span class="txt"><b>${esc(e0.sujet)}</b><span class="small mut">Mail de départ · part quand tu ajoutes des contacts</span></span>${ico('right')}</button>`
     : `<button type="button" class="sqr add" data-new0>${jb(0)}<span class="txt"><b>Écrire le mail de départ</b><span class="small mut">Le premier mail, envoyé quand tu ajoutes des contacts</span></span>${ico('plus')}</button>`;
   const rows = rel.map(e => `<button type="button" class="sqr" data-st="${e.id}">${jb(e.jour)}<span class="txt"><b>${esc(e.sujet)}</b><span class="small mut">${pj[e.jour] ? pl(pj[e.jour], 'envoi') : 'Pas encore envoyée'}</span></span>${ico('right')}</button>`).join('');
-  const chiffres = (st.en_cours || st.termines || st.arretes) ? `<div class="sqst"><span><b>${fmtN(st.en_cours || 0)}</b> en cours</span><span><b>${fmtN(st.termines || 0)}</b> terminé${st.termines > 1 ? 's' : ''}</span><span><b>${fmtN(st.arretes || 0)}</b> arrêté${st.arretes > 1 ? 's' : ''}</span></div>` : '';
+  const chiffres = (st.en_cours || st.termines || st.arretes) ? `<div class="sqst"><span><b>${fmtN(st.en_cours || 0)}</b> en cours</span><span><b>${fmtN(st.termines || 0)}</b> terminé${st.termines > 1 ? 's' : ''}</span><span><b>${fmtN(st.arretes || 0)}</b> arrêté${st.arretes > 1 ? 's' : ''}</span>${st.clics ? `<span><b>${fmtN(st.clics)}</b> clic${st.clics > 1 ? 's' : ''}</span>` : ''}</div>` : '';
   box.innerHTML = `<h4>Séquence de relances${rel.length ? `<label class="sw"><input type="checkbox" id="sqOn" ${R.actif ? 'checked' : ''}><i></i><span>${R.actif ? 'Active' : 'En pause'}</span></label>` : ''}</h4>
-    <p class="small mut sqinfo">${rel.length ? `Chaque relance part à ${R.heure || 9}h (heure de Paris), 7 j/7, au jour indiqué après le mail de départ. Elle s’arrête toute seule en cas de STOP, de désinscription ou de rebond.` : 'Ajoute des mails qui partent tout seuls quelques jours après le mail de départ (J+3, J+7…).'}</p>
+    <p class="small mut sqinfo">${rel.length ? `Chaque relance part à ${R.heure || 9}h (heure de Paris), 7 j/7, au jour indiqué après le mail de départ. Elle s’arrête toute seule en cas de STOP, de désinscription ou de rebond${R.arret_clic ? ', et dès que la personne clique sur le bouton d’une relance' : ''}.` : 'Ajoute des mails qui partent tout seuls quelques jours après le mail de départ (J+3, J+7…).'}</p>
     ${chiffres}<div class="sql">${depart}${rows}</div>
     <div class="sqbas"><button type="button" class="btn small" id="sqAdd">${ico('plus')}Ajouter une relance</button>
-    ${q.inscription_possible && rel.length ? `<label class="echk"><input type="checkbox" id="sqIns" ${R.arret_inscription ? 'checked' : ''}> Arrêter si la personne s’inscrit sur ${esc(q.marque_nom)}</label>` : ''}</div>`;
+    ${q.inscription_possible && rel.length ? `<label class="echk"><input type="checkbox" id="sqIns" ${R.arret_inscription ? 'checked' : ''}> Arrêter si la personne s’inscrit sur ${esc(q.marque_nom)}</label>` : ''}
+    ${q.clic_possible && rel.length ? `<label class="echk"><input type="checkbox" id="sqClic" ${R.arret_clic ? 'checked' : ''}> Arrêter si la personne clique sur le bouton d’une relance</label>` : ''}</div>`;
   const v0 = $('[data-voir0]', box); if (v0) v0.onclick = () => openApercu({ campagne: slug });
   const n0 = $('[data-new0]', box); if (n0) n0.onclick = () => openEtape(d, slug, q, { jour: 0 });
   $$('[data-st]', box).forEach(b => b.onclick = () => openEtape(d, slug, q, et.find(e => String(e.id) === b.dataset.st)));
@@ -1684,6 +1685,11 @@ async function seqCard(d, slug, data) {
   if (ins) ins.onchange = async () => {
     try { seqCard(d, slug, await seqFn({ action: 'reglages', campagne: slug, arret_inscription: ins.checked })); toast(ins.checked ? `Arrêt si inscription sur ${q.marque_nom}` : 'La séquence continue même après inscription'); }
     catch (e) { ins.checked = !ins.checked; toast(errMsg(e)); }
+  };
+  const clc = $('#sqClic', box);
+  if (clc) clc.onchange = async () => {
+    try { seqCard(d, slug, await seqFn({ action: 'reglages', campagne: slug, arret_clic: clc.checked })); toast(clc.checked ? 'Les relances s’arrêtent dès le premier clic' : 'Les relances continuent même après un clic'); }
+    catch (e) { clc.checked = !clc.checked; toast(errMsg(e)); }
   };
   const on = $('#sqOn', box);
   if (on) on.onchange = () => {
@@ -1695,7 +1701,7 @@ async function seqCard(d, slug, data) {
     if (R.depuis) return regler({ actif: true }, 'Séquence réactivée');
     const n = q.depart_externe ? q.deja_recu || 0 : 0;
     const w = dialog('Activer la séquence', `<p class="small" style="margin:0">Toutes les personnes qui recevront le mail de départ à partir de maintenant recevront ensuite ${rel.length > 1 ? `les ${rel.length} relances` : 'la relance'} automatiquement, à ${R.heure || 9}h.</p>
-      ${n ? `<label class="echk"><input type="checkbox" id="acAnc"> Inclure aussi les ${pl(n, 'personne')} qui l’ont déjà reçu</label><p class="small mut" style="margin:0">Elles recevront la prochaine relance prévue au prochain envoi du matin (à partir de ${R.heure || 9}h), puis les suivantes avec le même écart.</p>` : ''}
+      ${n ? `<label class="echk"><input type="checkbox" id="acAnc" ${R.inclure_anciens ? 'checked' : ''}> Inclure aussi les ${pl(n, 'personne')} qui l’ont déjà reçu</label><p class="small mut" style="margin:0">Elles recevront la prochaine relance prévue au prochain envoi du matin (à partir de ${R.heure || 9}h), puis les suivantes avec le même écart.</p>` : ''}
       <div class="mact"><button class="btn" id="acNo">Annuler</button><button class="btn primary" id="acGo">Activer</button></div>`);
     const annuler = () => { on.checked = false; closeApercu(); };
     $('#acNo', w).onclick = annuler; $('#mX', w).onclick = annuler; w.onclick = e => { if (e.target === w) annuler(); };
