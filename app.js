@@ -1,5 +1,5 @@
 /* Contacts — appli de contacts centralisés (Supabase, espace crm du projet Malino) */
-const APP_VERSION = '1.20.0';
+const APP_VERSION = '1.20.1';
 const SHEET_URL = 'https://claude.ai/artifact/8CDf2v6LQcaRbUFmUVi4St'; // copie « Prospects PaceApp » (la base Contacts reste la référence)
 const SB_URL = 'https://fcfkfuqzgsmckkxqfwuo.supabase.co';
 const SB_KEY = 'sb_publishable_a3SNrQOSCH20T5sKsJxuAA_s7H4yCSR';
@@ -1495,12 +1495,13 @@ const ENV_ST = { delivered: ['Délivré', 't-ok'], opened: ['Ouvert', 't-ok'], c
   scheduled: ['Programmé', 't-pur'], canceled: ['Annulé', 't-gray'], bounced: ['Rebond', 't-bad'], complained: ['Spam', 't-bad'], delivery_delayed: ['Retardé', 't-warn'], failed: ['Échec', 't-bad'] };
 function envRow(m) {
   const [l, t] = ENV_ST[m.statut] || [m.statut || '—', 't-gray'];
-  const nom = m.contact ? fullName(m.contact) : '';
+  const nc = m.contact ? [m.contact.prenom, m.contact.nom].filter(Boolean).join(' ').trim() : '';
+  const nom = m.titre || nc;
   const quand = m.statut === 'scheduled' && m.prog ? m.prog : m.le;
   const d = new Date(quand), auj = new Date().toDateString() === d.toDateString();
   const h = auj ? d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
   return `<button class="erow envr" data-rid="${esc(m.id)}">${m.campagne ? campDot(m.campagne.couleur) : '<i class="cdot" style="background:#C7CCD8"></i>'}
-    <span class="txt"><span class="nm">${esc(nom || m.a)}${m.nb > 1 ? ` <span class="mut">+${m.nb - 1}</span>` : ''}</span>
+    <span class="txt"><span class="nm">${esc(nom || m.a)}${m.nb > 1 ? ` <span class="mut">+${m.nb - 1}</span>` : ''}${m.info ? ` <span class="mut" style="font-weight:500">· ${esc(m.info)}</span>` : ''}</span>
     <span class="sub">${esc(m.sujet || '(sans objet)')}</span>
     <span class="sub">${m.campagne ? esc(campShort(m.campagne.nom)) : 'Hors campagne'}${nom ? ' · ' + esc(m.a) : ''}</span></span>
     <span class="envm"><span class="small mut">${esc(h)}</span><span class="chip ${t}">${esc(l)}</span></span></button>`;
