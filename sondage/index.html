@@ -15,6 +15,9 @@
 <meta property="og:image:alt" content="Sondage de la communauté : entreprendre et revenir en Algérie">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://contacts.paceapp.fr/sondage/og.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Sondage : entreprendre et revenir en Algérie 🇩🇿">
 <meta property="og:description" content="5 minutes pour dire ce dont la communauté a vraiment besoin. Gratuit, par la communauté, pour la communauté.">
 <style>
@@ -162,6 +165,27 @@ h1,h2{transform:none}
 #snd{position:fixed;top:8px;right:10px;z-index:6;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:14px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:0}
 #snd.off{opacity:.55}
 .top{padding-right:38px}
+
+.stp{position:relative;margin:16px 4px 6px;display:flex;justify-content:space-between}
+.stp:before{content:"";position:absolute;left:12%;right:12%;top:15px;height:4px;border-radius:4px;background:#dbe6e0}
+.stp .fl{position:absolute;left:12%;top:15px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--g3),var(--gold));width:0;animation:fl 2.2s cubic-bezier(.16,1,.3,1) .5s forwards;box-shadow:0 0 10px rgba(232,184,74,.7)}
+@keyframes fl{to{width:25.3%}}
+.st{position:relative;width:25%;text-align:center;font-size:11px;line-height:1.2;color:var(--mu)}
+.st b{display:flex;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:#fff;border:3px solid #dbe6e0;align-items:center;justify-content:center;font-size:15px;position:relative;z-index:1}
+.st.ok b{background:linear-gradient(135deg,var(--g3),var(--g));border-color:transparent;color:#fff;animation:okp .7s cubic-bezier(.16,1,.3,1) .15s both}
+.st.ok{color:var(--g);font-weight:700}
+@keyframes okp{0%{transform:scale(.3)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.st.cur b{border-color:var(--gold);background:#fff8e3;animation:curin .6s cubic-bezier(.16,1,.3,1) 2.2s both,cur 1.6s ease-in-out 2.8s infinite}
+@keyframes curin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes cur{0%,100%{box-shadow:0 0 0 0 rgba(232,184,74,.55)}50%{box-shadow:0 0 0 9px rgba(232,184,74,0)}}
+.st.cur{color:#8a6410;font-weight:700}
+.stp .cu{position:absolute;top:8px;left:12%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(#fff 0 25%,var(--gold) 26%);box-shadow:0 0 14px 4px rgba(232,184,74,.8);z-index:2;animation:cu 2.2s cubic-bezier(.16,1,.3,1) .5s forwards,cb 1.6s ease-in-out 2.8s infinite}
+@keyframes cu{to{left:37.3%}}
+@keyframes cb{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+.stp .cu{display:none}
+.st small{display:block;font-weight:400;font-size:10px;opacity:.8;margin-top:2px}
+.note{background:#f4f9f6;border:1px solid var(--bd);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.4;color:var(--tx);margin:10px 0;text-align:left}
+.hpw{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -204,7 +228,7 @@ const Q=[
 ];
 const total=Q.length;
 
-let step=-1,ans={},uid=0,_pp=0,dir=1,busy=false;
+let step=-1,ans={},uid=0,_pp=0,dir=1,busy=false,t0=0;
 const $=s=>document.querySelector(s);
 const app=$("#app"),nav=$("#nav");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -295,6 +319,7 @@ function setv(v,quiet){ans[Q[step].id]=v;save();}
 function go(n){
   if(busy)return;
   dir=n>=step?1:-1;
+  if(!t0&&n>=0)t0=Date.now();
   const c=$("#c");
   play("page");
   if(c){busy=true;c.classList.add(dir>0?"leave":"leaveb");boost(5);setTimeout(()=>{step=n;render();scrollTo(0,0);busy=false},300)}
@@ -310,6 +335,7 @@ function finale(){
   <label style="font-size:13px;font-weight:700">E-mail <span style="font-weight:400;color:var(--mu)">(facultatif)</span></label>
   <input type="email" id="em" maxlength="200" placeholder="Pour recevoir le bilan du sondage" value="${esc(ans._email||"")}" oninput="ans._email=this.value;save()">
   <p class="hint" style="margin-top:6px">Uniquement pour vous envoyer le bilan. Aucune obligation, vous pouvez laisser vide.</p>
+  <input class="hpw" id="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="err" id="er"></div>
   <button class="btn" style="width:100%;margin-top:8px" id="sb" onclick="submit()">Envoyer mes réponses 🇩🇿</button>
   <button class="skip" onclick="go(total-1)">← Revenir aux questions</button></div>`;
@@ -321,18 +347,35 @@ async function submit(){
   if(!p){er.textContent="Merci d'indiquer un prénom ou un pseudo.";return}
   if(e&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent="Cet e-mail ne semble pas valide.";return}
   const sb=$("#sb");sb.disabled=true;sb.textContent="Envoi…";
-  const rep={};Object.keys(ans).forEach(k=>{if(k[0]!=="_"&&ans[k]!==""&&!(Array.isArray(ans[k])&&!ans[k].length))rep[k]=ans[k]});
+  if(($("#hp").value||"").trim()){thanks(p,!!e);return}
+  const rep={_t:Math.max(Date.now()-(t0||Date.now()),0)};Object.keys(ans).forEach(k=>{if(k[0]!=="_"&&ans[k]!==""&&!(Array.isArray(ans[k])&&!ans[k].length))rep[k]=ans[k]});
   try{
     const r=await fetch(SB_URL+"/rest/v1/sondage_communaute",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({prenom:p,email:e||null,reponses:rep,source:new URLSearchParams(location.search).get("s")||null})});
-    if(!r.ok)throw new Error(r.status);
+    if(!r.ok){const tx=await r.text().catch(()=>"");throw new Error(tx)}
     try{localStorage.removeItem("sdz");localStorage.setItem("sdz_done","1")}catch(_){}
-    thanks(p);
-  }catch(x){sb.disabled=false;sb.textContent="Envoyer mes réponses 🇩🇿";er.textContent="Oups, l'envoi a échoué. Vos réponses sont gardées, réessayez."}
+    thanks(p,!!e);
+  }catch(x){
+    const m=String(x&&x.message||"");
+    if(m.includes("doublon")){try{localStorage.removeItem("sdz")}catch(_){}return thanks(p,!!e)}
+    sb.disabled=false;sb.textContent="Envoyer mes réponses 🇩🇿";
+    er.textContent=m.includes("limite")?"Trop d'envois depuis cet appareil. Réessayez un peu plus tard.":m.includes("trop_rapide")?"Prenez le temps de répondre 😉 puis réessayez dans quelques secondes.":m.includes("lien")?"Le prénom ne peut pas contenir de lien.":"Oups, l'envoi a échoué. Vos réponses sont gardées, réessayez.";
+  }
 }
-function thanks(p){
-  app.innerHTML=`<div class="card hero">${FLAG}<h1>Merci ${esc(p)} 🙏</h1><p>Vos réponses sont bien enregistrées. Elles vont aider la communauté à mieux comprendre ses vrais besoins.</p><p>Une fois assez de réponses reçues, l'analyse sera classée par thèmes et un <b>bilan</b> sera partagé avec tout le monde.</p><button class="btn" style="width:100%" onclick="share()">Partager le sondage 📲</button><div class="foot">Mis à disposition par PaceApp, par la communauté, pour la communauté.</div></div>`;
-  confetti();play("done");
+function thanks(p,mail){
+  app.innerHTML=`<div class="top"><div class="brand">${MINIFLAG}<span>Sondage communauté</span></div></div><div class="card hero" id="c">${FLAG}<h1>Merci ${esc(p)} 🙏</h1><p>Vos réponses sont bien enregistrées. Elles vont aider la communauté à comprendre ses vrais besoins.</p>
+  <div class="stp"><i class="fl"></i>
+    <div class="st ok"><b>✓</b>Formulaire validé<small>Reçu</small></div>
+    <div class="st cur"><b>⏳</b>Collecte en cours<small>Les réponses arrivent</small></div>
+    <div class="st"><b>🔍</b>Analyse &amp; approbation<small>Classement par thèmes</small></div>
+    <div class="st"><b>🚀</b>Bilan publié<small>Pour toute la communauté</small></div>
+  </div>
+  <div class="note">${mail?"📬 Vous recevrez le bilan par e-mail dès sa publication.":"ℹ️ Vous n'avez pas laissé d'e-mail : repassez sur ce lien pour retrouver le bilan une fois publié."}</div>
+  <button class="btn" style="width:100%" onclick="share()">Partager le sondage 📲</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="restart()">↺ Recommencer un nouveau sondage</button>
+  <div class="foot">Mis à disposition par PaceApp, par la communauté, pour la communauté.</div></div>`;
+  nav.style.display="none";confetti();play("done");
 }
+function restart(){ans={};try{localStorage.removeItem("sdz")}catch(e){}_pp=0;dir=1;t0=0;step=-1;render();scrollTo(0,0)}
 function share(){
   const u=location.origin+location.pathname,t="Sondage de la communauté : entreprendre et revenir en Algérie 🇩🇿 (5 min, gratuit)";
   if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(()=>{});
