@@ -32,6 +32,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (EXT.includes(u.hostname)) return e.respondWith(cacheDabord(e, r));
   if (u.origin !== location.origin) return; // Supabase : toujours le réseau
+  if (u.pathname.startsWith('/sondage')) return; // sondage public : jamais dans le cache de l'appli
   if (r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html')) return e.respondWith(pageRapide(r));
   if (u.search.includes('v=') || /\.(png|svg|webmanifest|mp3)$/.test(u.pathname)) return e.respondWith(cacheDabord(e, r));
   e.respondWith(fetch(r).then(res => garder(r, res)).catch(() => caches.match(r)));
