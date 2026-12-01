@@ -35,3 +35,8 @@ L'espace « Campagnes » devient **Envois**, avec 5 onglets (`envois.js`) :
 - **Automatiques** : parcours (après l'inscription) et mails des applis (codes, rapports, alertes).
 - **Historique** : tout ce qui est parti, filtres Mails simples / Campagnes / Automatiques / Problèmes.
 Liens directs : `#envois/<avenir|simples|campagnes|auto|histo>`, `#mail/nouveau`.
+
+
+## Sondage communauté
+
+`/sondage/` : sondage public (entrepreneuriat et retour en Algérie), réponses dans `public.sondage_communaute` (projet Supabase Malino). Admin : `/sondage/#admin` (code e-mail).

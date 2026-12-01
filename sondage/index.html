@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<title>Sondage de la communauté – Entreprendre & revenir en Algérie</title>
+<meta property="og:title" content="Sondage : entreprendre et revenir en Algérie 🇩🇿">
+<meta property="og:description" content="5 minutes pour dire ce dont la communauté a vraiment besoin. Gratuit, par la communauté, pour la communauté.">
+<style>
+:root{--g:#0b3d2e;--g2:#136b4d;--g3:#1f9a6e;--r:#d21034;--gold:#e8b84a;--bg:#f4f7f5;--card:#fff;--tx:#14231c;--mu:#5f7168;--bd:#dbe6e0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg)}
+body{min-height:100vh;background:radial-gradient(1200px 500px at 50% -10%,#d8efe4 0,transparent 60%),var(--bg)}
+.wrap{max-width:560px;margin:0 auto;padding:12px 12px 90px}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--g)}
+.bar{height:6px;background:#dbe6e0;border-radius:9px;overflow:hidden;flex:1;margin:0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g3),var(--gold));border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.cnt{font-size:12px;color:var(--mu);min-width:38px;text-align:right}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 10px 30px -14px rgba(11,61,46,.35);animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:translateX(-24px)}}
+.emoji{font-size:26px;line-height:1}
+h1{font-size:22px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:18px;line-height:1.25;margin:6px 0 4px}
+p{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--mu)}
+.hint{font-size:12px;color:var(--mu);margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1.5px solid var(--bd);background:#fff;border-radius:12px;padding:9px 11px;font-size:14px;cursor:pointer;transition:.15s;user-select:none;text-align:left;font-family:inherit;color:var(--tx)}
+.opt:active{transform:scale(.96)}
+.opt.on{border-color:var(--g3);background:#e7f6ee;color:var(--g);font-weight:600;box-shadow:0 0 0 3px rgba(31,154,110,.15)}
+.opts.col .opt{flex:1 1 100%}
+select,input[type=text],input[type=email],textarea{width:100%;border:1.5px solid var(--bd);border-radius:12px;padding:10px 11px;font:inherit;font-size:14px;background:#fff;color:var(--tx);outline:none;margin-top:6px}
+select:focus,input:focus,textarea:focus{border-color:var(--g3);box-shadow:0 0 0 3px rgba(31,154,110,.15)}
+textarea{min-height:84px;resize:vertical}
+.btn{border:0;border-radius:13px;padding:12px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;box-shadow:0 8px 18px -8px rgba(11,61,46,.7);transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--bd);box-shadow:none}
+.btn.sm{padding:8px 11px;font-size:13px;border-radius:10px}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);display:flex;gap:8px;max-width:560px;margin:0 auto}
+.nav .btn{flex:1}.nav .ghost{flex:0 0 auto}
+.skip{background:none;border:0;color:var(--mu);font-size:12px;text-decoration:underline;cursor:pointer;margin-top:8px;padding:4px 0;font-family:inherit}
+.hero{text-align:center;padding:6px 0 2px}
+.flag{width:112px;height:75px;border-radius:10px;overflow:hidden;box-shadow:0 14px 28px -10px rgba(0,0,0,.45),0 0 0 3px #fff;margin:6px auto 10px;animation:wave 3.2s ease-in-out infinite;transform-origin:left center;perspective:600px}
+@keyframes wave{0%,100%{transform:rotateY(-6deg) rotate(-1deg)}50%{transform:rotateY(8deg) rotate(1deg)}}
+.pts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pill{font-size:12px;background:#e7f6ee;color:var(--g);border-radius:99px;padding:5px 9px;font-weight:600;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.stars{display:flex;gap:4px;justify-content:center;margin:6px 0}
+.stars button{font-size:30px;background:none;border:0;cursor:pointer;filter:grayscale(1);opacity:.45;transition:.15s;padding:2px}
+.stars button.on{filter:none;opacity:1;transform:scale(1.12)}
+.lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+.foot{text-align:center;font-size:11px;color:var(--mu);margin-top:14px}
+.err{color:var(--r);font-size:12px;margin-top:6px}
+/* admin */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px}
+.kpi b{font-size:22px;color:var(--g);display:block}.kpi span{font-size:11px;color:var(--mu)}
+.q{margin:10px 0}.q h3{font-size:13px;margin:0 0 6px}
+.row{display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0}
+.row .n{flex:0 0 46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .b{flex:1;height:9px;background:#e8efeb;border-radius:9px;overflow:hidden}.row .b i{display:block;height:100%;background:linear-gradient(90deg,var(--g3),var(--gold))}
+.row .v{flex:0 0 52px;text-align:right;color:var(--mu)}
+.txt{font-size:12px;background:#f4f7f5;border-radius:9px;padding:7px 9px;margin:4px 0}
+.txt small{color:var(--mu)}
+
+/* ===== v2 : profondeur & mouvement ===== */
+body{background:linear-gradient(165deg,#031c15 0%,#0b3d2e 48%,#0f5a41 100%) fixed;color:var(--tx);overflow-x:hidden}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);animation:float 16s ease-in-out infinite}
+.bg i:nth-child(1){width:320px;height:320px;left:-90px;top:-60px;background:rgba(31,154,110,.55)}
+.bg i:nth-child(2){width:260px;height:260px;right:-80px;top:35%;background:rgba(232,184,74,.28);animation-delay:-5s}
+.bg i:nth-child(3){width:300px;height:300px;left:10%;bottom:-120px;background:rgba(210,16,52,.28);animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.18)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:2}
+.wrap{position:relative;z-index:3;perspective:1100px}
+.nav{z-index:5;background:linear-gradient(transparent,#031c15 65%)}
+.brand{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.cnt{color:rgba(255,255,255,.75)}
+.bar{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.bar i{transition:width 1s cubic-bezier(.16,1,.3,1);box-shadow:0 0 12px rgba(232,184,74,.8)}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.75);border-radius:22px;
+ box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(0,0,0,.08),0 14px 28px -10px rgba(0,0,0,.35),0 44px 70px -32px rgba(0,0,0,.6);
+ transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.16,1,.3,1);
+ animation:in .9s cubic-bezier(.16,1,.3,1) both;will-change:transform}
+.card.back{animation-name:inb}
+.card.leave{animation:out .3s cubic-bezier(.55,0,.9,.45) forwards}
+.card.leaveb{animation:outb .3s cubic-bezier(.55,0,.9,.45) forwards}
+@keyframes in{0%{opacity:0;transform:perspective(1000px) translateY(90px) rotateX(-14deg) scale(.94,1.1)}55%{opacity:1}100%{opacity:1;transform:perspective(1000px) translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1)}}
+@keyframes inb{0%{opacity:0;transform:perspective(1000px) translateY(-90px) rotateX(14deg) scale(.94,1.1)}55%{opacity:1}100%{opacity:1;transform:perspective(1000px) translateY(0) scale(1)}}
+@keyframes out{0%{opacity:1}100%{opacity:0;transform:perspective(1000px) translateY(-70px) rotateX(10deg) scale(.96,1.12);filter:blur(5px)}}
+@keyframes outb{0%{opacity:1}100%{opacity:0;transform:perspective(1000px) translateY(70px) rotateX(-10deg) scale(.96,1.12);filter:blur(5px)}}
+.emoji{display:inline-block;font-size:30px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25));animation:bob 3s ease-in-out infinite;transform:translateZ(30px)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+h1,h2{transform:translateZ(18px)}
+.fresh .opt{animation:rise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*50ms + 180ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.9,1.12)}to{opacity:1;transform:none}}
+.opt{box-shadow:0 2px 0 rgba(11,61,46,.08),0 8px 14px -10px rgba(11,61,46,.4);background:linear-gradient(#fff,#f6faf8)}
+.opt:hover{transform:translateY(-2px)}
+.opt.on{background:linear-gradient(135deg,#e7f6ee,#fdf6df);animation:pickp .55s cubic-bezier(.16,1,.3,1)}
+@keyframes pickp{0%{transform:scale(.88)}45%{transform:scale(1.07,.95)}100%{transform:none}}
+.btn{box-shadow:0 2px 0 rgba(255,255,255,.25) inset,0 12px 22px -8px rgba(0,0,0,.6)}
+.flag{animation:wave 3.2s ease-in-out infinite,pop 1s cubic-bezier(.16,1,.3,1) both;box-shadow:0 22px 34px -12px rgba(0,0,0,.6),0 0 0 3px #fff}
+.hero h1{background:linear-gradient(90deg,var(--g),var(--g3),var(--gold),var(--g));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+@media (prefers-reduced-motion:reduce){.card,.fresh .opt,.emoji,.bg i{animation:none!important}#fx{display:none}}
+
+.pv .pvh{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px;font-size:14px}
+.tag{font-size:10px;background:#fff3cf;color:#8a6410;border-radius:99px;padding:3px 7px;font-weight:700;white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}
+.kp div{background:linear-gradient(160deg,#0b3d2e,#136b4d);color:#fff;border-radius:12px;padding:8px 6px;text-align:center;box-shadow:0 10px 16px -10px rgba(0,0,0,.6);animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.kp div:nth-child(2){animation-delay:.12s}.kp div:nth-child(3){animation-delay:.24s}
+.kp b{display:block;font-size:20px;color:var(--gold)}.kp span{font-size:10px;opacity:.85;line-height:1.1;display:block}
+.sec{font-size:11px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 5px}
+.pb{display:flex;align-items:center;gap:6px;font-size:11px;margin:4px 0}
+.pb span{flex:0 0 38%;line-height:1.1}.pb div{flex:1;height:10px;background:#e6eee9;border-radius:9px;overflow:hidden}
+.pb i{display:block;height:100%;width:var(--w);border-radius:9px;background:linear-gradient(90deg,var(--g3),var(--gold));transform-origin:left;animation:grow 1.5s cubic-bezier(.16,1,.3,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pb em{flex:0 0 32px;text-align:right;font-style:normal;font-weight:700;color:var(--g)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.don{width:100%;max-width:110px;display:block;margin:0 auto;transform:rotate(-90deg)}
+.don circle:not(:first-child){stroke-dasharray:0 100;stroke-dashoffset:var(--o);animation:dn 1.6s cubic-bezier(.16,1,.3,1) .5s both}
+@keyframes dn{to{stroke-dasharray:var(--v) 100}}
+.lg{font-size:10px;color:var(--mu);margin-top:4px;line-height:1.7}.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 5px}
+.map{width:100%;display:block;background:#f0f6f3;border-radius:12px}
+.dt{animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.arc{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}
+.mt{font-size:7px;font-weight:700;fill:#0b3d2e}
+.rec{display:flex;gap:8px;background:#f4f9f6;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.35;margin:5px 0;color:var(--tx)}
+.rec span{font-size:20px}
+
+/* ===== v3 : finitions ===== */
+h1,h2{transform:none}
+.emoji{transform:none}
+.flag{animation:pop 1s cubic-bezier(.16,1,.3,1) both,glow 3.5s ease-in-out 1s infinite;transform:none;display:block}
+@keyframes glow{0%,100%{box-shadow:0 22px 34px -12px rgba(0,0,0,.6),0 0 0 3px #fff}50%{box-shadow:0 22px 40px -10px rgba(232,184,74,.55),0 0 0 3px #fff}}
+.card{overflow:hidden}
+.hero{padding:18px 16px}
+.hero p{padding:0 2px;text-wrap:balance}
+.hero h1{padding:2px 0;font-size:23px}
+.wrap{overflow:visible}
+.don{transform:rotate(-90deg);overflow:visible;max-width:104px}
+.pv{padding:14px}
+.pb span{flex:0 0 40%}
+.lg{display:flex;flex-wrap:wrap;gap:3px 10px;justify-content:center}.lg span{white-space:nowrap}.lg i{margin:0 3px 0 0}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div><canvas id="fx"></canvas>
+<div class="wrap" id="app"></div>
+<div class="nav" id="nav" style="display:none"></div>
+
+<script>
+const SB_URL="https://fcfkfuqzgsmckkxqfwuo.supabase.co";
+const SB_KEY="sb_publishable_a3SNrQOSCH20T5sKsJxuAA_s7H4yCSR";
+const ADMIN_EMAIL="baziventillateur@gmail.com";
+
+const FLAG=`<svg class="flag" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-label="Drapeau de l'Algérie"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#fff"/><circle cx="45" cy="30" r="15" fill="#d21034"/><circle cx="49" cy="30" r="12" fill="#fff"/><polygon fill="#d21034" points="50,24 51.41,28.06 55.71,28.15 52.28,30.74 53.53,34.85 50,32.4 46.47,34.85 47.72,30.74 44.29,28.15 48.59,28.06" transform="translate(4 0)"/></svg>`;
+const MINIFLAG=`<svg width="24" height="16" viewBox="0 0 90 60" style="border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.6);flex:none"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#fff"/><circle cx="45" cy="30" r="15" fill="#d21034"/><circle cx="49" cy="30" r="12" fill="#fff"/><polygon fill="#d21034" points="50,24 51.41,28.06 55.71,28.15 52.28,30.74 53.53,34.85 50,32.4 46.47,34.85 47.72,30.74 44.29,28.15 48.59,28.06" transform="translate(4 0)"/></svg>`;
+
+const REGIONS=["Île-de-France","Auvergne-Rhône-Alpes","Provence-Alpes-Côte d'Azur","Hauts-de-France","Grand Est","Occitanie","Nouvelle-Aquitaine","Pays de la Loire","Bretagne","Normandie","Centre-Val de Loire","Bourgogne-Franche-Comté","Corse","Outre-mer","Belgique","Suisse","Autre pays d'Europe","Canada","Pays du Golfe","Algérie","Autre"];
+
+/* type: one | multi | select | text | scale | intro */
+const Q=[
+{id:"genre",e:"👋",t:"Commençons par vous",q:"Vous êtes…",type:"one",o:["Un homme","Une femme"]},
+{id:"age",e:"🎂",q:"Votre tranche d'âge ?",type:"one",o:["18-24","25-34","35-44","45-54","55-64","65+"]},
+{id:"region",e:"📍",q:"Où habitez-vous ?",type:"select",o:REGIONS,extra:{id:"ville",ph:"Ville ou wilaya (facultatif)"}},
+{id:"statut",e:"💼",q:"Votre situation professionnelle ?",type:"one",o:["Salarié(e)","Indépendant / freelance","Chef d'entreprise","Étudiant(e)","En recherche d'emploi","Retraité(e)","Au foyer","Autre"]},
+{id:"secteur",e:"🏗️",q:"Votre domaine d'activité ?",hint:"Plusieurs choix possibles",type:"multi",o:["BTP / immobilier","Commerce / vente","Santé","Tech / numérique","Industrie","Restauration / hôtellerie","Transport / logistique","Agriculture","Éducation / formation","Finance / compta / droit","Artisanat","Marketing / communication","Autre"]},
+{id:"lien",e:"🌍",t:"Votre lien avec le pays",q:"À quelle fréquence allez-vous en Algérie ?",type:"one",o:["Jamais ou presque","Tous les 2-3 ans","Chaque année","Plusieurs fois par an","J'y vis déjà"]},
+{id:"retour",e:"🧭",q:"Pensez-vous vous installer (ou revenir) en Algérie ?",type:"one",o:["Oui, dans moins de 2 ans","Oui, d'ici 5 ans","Peut-être un jour","Non, je reste où je suis","Je suis déjà installé(e) là-bas","Je ne sais pas"]},
+{id:"etape",e:"💡",t:"Votre projet",q:"Où en êtes-vous côté entrepreneuriat en Algérie ?",type:"one",o:["Je n'y ai jamais pensé","J'y pense, aucune idée précise","J'ai une idée mais rien de concret","J'ai un projet défini","J'ai déjà lancé quelque chose","Je suis déjà entrepreneur là-bas"]},
+{id:"motiv",e:"🔥",q:"Qu'est-ce qui vous attire dans l'idée d'entreprendre là-bas ?",hint:"Choisissez les 3 plus importantes",type:"multi",max:3,o:["Gagner plus / mieux vivre","Préparer mon retour au pays","Rester proche de ma famille","Créer des emplois, avoir un impact","Une opportunité de marché","Valeurs, foi, éthique","Liberté / être mon patron","Transmettre à mes enfants","Investir mon épargne","Rien pour l'instant"]},
+{id:"freins",e:"🚧",q:"Qu'est-ce qui vous freine le plus ?",hint:"Jusqu'à 4 choix",type:"multi",max:4,o:["Manque de capital","Complexité administrative","Peur des arnaques / manque de confiance","Je connais mal le marché","Pas de réseau sur place","Peur du risque","Mon entourage n'est pas pour","Banque / transfert de devises","Je n'ai pas d'idée","Pas le temps","Rien, je suis prêt(e)"]},
+{id:"besoin",e:"🤝",t:"Vos besoins",q:"De quoi auriez-vous le plus besoin pour passer à l'action ?",hint:"Jusqu'à 4 choix",type:"multi",max:4,o:["Une affaire clé en main","Un investisseur","Un(e) associé(e)","Un mentor / conseil","Un contact local de confiance","Aide juridique / administrative","Domiciliation / coworking","Un financement","Une formation","Des retours d'expérience","Je suis juste curieux(se)"]},
+{id:"format",e:"🎯",q:"Quel format vous correspond le mieux ?",type:"one",cls:"col",o:["Tout clé en main, je veux juste investir","Monter moi-même, avec un accompagnement","Collaborer / m'associer avec quelqu'un","Investir dans le projet de quelqu'un","Je cherche d'abord à comprendre","Rien du tout, je suis là pour suivre"]},
+{id:"budget",e:"💶",q:"Quel budget pourriez-vous mobiliser ?",hint:"Réponse anonyme, juste pour dimensionner les besoins",type:"one",o:["Moins de 5 000 €","5 000 – 20 000 €","20 000 – 50 000 €","50 000 – 100 000 €","Plus de 100 000 €","Je ne sais pas","Aucun pour l'instant"]},
+{id:"projets",e:"🚀",q:"Quels types de projets vous intéresseraient ?",hint:"Plusieurs choix possibles",type:"multi",o:["Immobilier / promotion","Agriculture / agroalimentaire","Commerce / import-export","Tech / appli / e-commerce","Tourisme / hôtellerie","Santé / bien-être","Éducation / formation","Énergie / solaire","Industrie / production","Services aux entreprises","Franchise","Je ne sais pas encore"]},
+{id:"aider",e:"🎁",t:"Ce que vous pouvez apporter",q:"Souhaitez-vous mettre vos compétences au profit des autres ?",type:"one",cls:"col",o:["Oui, mes compétences (conseil, mentorat)","Oui, en investissant","Oui, avec mon réseau / mes contacts","Peut-être, selon le projet","Non, pas pour le moment"],extra:{id:"competence",ph:"Votre compétence ou métier (ex : architecte, comptable, avocat…)"}},
+{id:"offres",e:"🧾",q:"Avez-vous déjà croisé des offres de services (création de société, coworking, domiciliation…) ?",type:"one",cls:"col",o:["Oui, et j'ai utilisé l'un de ces services","Oui, mais je n'ai pas osé","Oui, mais ça ne m'a pas intéressé","Non, jamais"]},
+{id:"confiance",e:"🛡️",q:"Quel niveau de confiance accordez-vous aux offres proposées en ligne sur ce sujet ?",type:"scale",lo:"Aucune confiance",hi:"Totale confiance"},
+{id:"manque",e:"✍️",t:"À vous la parole",q:"Selon vous, qu'est-ce qui manque aujourd'hui à la communauté pour que les projets se concrétisent ?",hint:"Facultatif, mais c'est ce qui nous aide le plus 🙏",type:"text",ph:"Dites-nous tout, avec vos mots…"},
+{id:"idee",e:"🪄",q:"Si vous aviez une baguette magique : quel service ou quelle aide aimeriez-vous trouver ici ?",type:"text",ph:"Un service, un contact, un projet, une idée…",optional:true},
+{id:"message",e:"💬",q:"Un message, une remarque, un projet à partager avec la communauté ?",type:"text",ph:"Libre expression",optional:true}
+];
+const total=Q.length;
+
+let step=-1,ans={},uid=0,_pp=0,dir=1,busy=false;
+const $=s=>document.querySelector(s);
+const app=$("#app"),nav=$("#nav");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+try{const sv=JSON.parse(localStorage.getItem("sdz")||"null");if(sv&&sv.ans){ans=sv.ans}}catch(e){}
+const save=()=>{try{localStorage.setItem("sdz",JSON.stringify({ans}))}catch(e){}};
+
+function header(){
+  const pct=Math.max(0,Math.min(100,(step/total)*100));const from=_pp;_pp=pct;setTimeout(()=>{const b=document.getElementById("pb");if(b)b.style.width=pct+"%"},50);
+  return `<div class="top"><div class="brand">${MINIFLAG}<span>Sondage communauté</span></div><div class="bar"><i id="pb" style="width:${from}%"></i></div><div class="cnt">${Math.max(step,0)}/${total}</div></div>`;
+}
+
+function intro(){
+  nav.style.display="flex";
+  nav.innerHTML=`<button class="btn" onclick="go(0)">C'est parti 🚀</button>`;
+  const bars=[["Une affaire clé en main",62],["Un investisseur",48],["Un mentor / conseil",41],["Un contact local de confiance",37]];
+  app.innerHTML=`<div class="top"><div class="brand">${MINIFLAG}<span>Sondage communauté</span></div></div>
+  <div class="card hero" id="c">
+    ${FLAG}
+    <h1>Entreprendre & revenir en Algérie</h1>
+    <p>Mis à disposition par <b>PaceApp</b>, <b>par la communauté, pour la communauté</b>. 100 % gratuit.</p>
+    <p>Beaucoup de services existent (société, coworking, domiciliation…) mais on ne sait pas vraiment <b>ce dont vous avez besoin</b>. Vos réponses servent à le comprendre.</p>
+    <div class="pts"><span class="pill" style="animation-delay:.1s">⏱️ ~5 min</span><span class="pill" style="animation-delay:.25s">🔒 Anonyme</span><span class="pill" style="animation-delay:.4s">🎁 Bilan offert</span></div>
+  </div>
+  <div class="card pv" style="margin-top:12px;animation-delay:.15s">
+    <div class="pvh"><b>📊 Voilà ce que nous restituerons</b><span class="tag">Exemple illustratif</span></div>
+    <p class="hint" style="margin-bottom:8px">Une vraie étude de la communauté, partagée avec tout le monde. Les chiffres ci-dessous sont fictifs.</p>
+    <div class="kp">
+      <div><b data-n="1200" data-s="+">0</b><span>réponses</span></div>
+      <div><b data-n="21">0</b><span>régions</span></div>
+      <div><b data-n="73" data-s="%">0</b><span>veulent passer à l'action</span></div>
+    </div>
+    <div class="sec">Ce dont la communauté a besoin</div>
+    ${bars.map(([l,v],i)=>`<div class="pb"><span>${l}</span><div><i style="--w:${v}%;animation-delay:${.5+i*.18}s"></i></div><em data-n="${v}" data-s="%">0</em></div>`).join("")}
+    <div class="two">
+      <div><div class="sec">Où en sont-ils ?</div>
+        <svg viewBox="0 0 40 40" class="don"><circle cx="20" cy="20" r="14.5" pathLength="100" fill="none" stroke="#e6eee9" stroke-width="5"/>
+        <circle cx="20" cy="20" r="14.5" pathLength="100" fill="none" stroke="#1f9a6e" stroke-width="5" style="--v:34;--o:0"/>
+        <circle cx="20" cy="20" r="14.5" pathLength="100" fill="none" stroke="#e8b84a" stroke-width="5" style="--v:30;--o:-34;animation-delay:.2s"/>
+        <circle cx="20" cy="20" r="14.5" pathLength="100" fill="none" stroke="#d21034" stroke-width="5" style="--v:18;--o:-64;animation-delay:.4s"/>
+        <circle cx="20" cy="20" r="14.5" pathLength="100" fill="none" stroke="#0b3d2e" stroke-width="5" style="--v:18;--o:-82;animation-delay:.6s"/></svg>
+        <div class="lg"><span><i style="background:#1f9a6e"></i>Une idée</span><span><i style="background:#e8b84a"></i>Curieux</span><span><i style="background:#d21034"></i>Projet</span><span><i style="background:#0b3d2e"></i>Lancé</span></div></div>
+      <div><div class="sec">D'où viennent-ils ?</div><svg id="map" viewBox="0 0 160 110" class="map"></svg></div>
+    </div>
+    <div class="sec">Et pour vous ?</div>
+    <div class="rec"><span>🎯</span><div><b>Des recommandations sur mesure</b><br>Selon votre profil, vos freins et vos besoins, nous vous orienterons : contacts, démarches, formats de projet, personnes à rencontrer, en nous appuyant sur ce que veut vraiment la communauté.</div></div>
+    <div class="rec"><span>🤝</span><div><b>Des rencontres utiles</b><br>Découvrez qui cherche ce que vous proposez (et inversement).</div></div>
+  </div>
+  <div class="foot" style="color:rgba(255,255,255,.7)">Seul un prénom ou pseudo est demandé. E-mail facultatif.</div>`;
+  document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,sf=el.dataset.s||"",t0=performance.now()+500,d=1700;
+    const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,4);el.textContent=Math.round(n*e).toLocaleString("fr-FR")+(k>0?sf:"");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  const m=document.getElementById("map");let h="";const rnd=(()=>{let x=7;return()=>(x=(x*9301+49297)%233280)/233280})();
+  const cl=[[45,32,34,20,60],[104,82,22,14,34]];
+  cl.forEach(([cx0,cy0,rx,ry,n],ci)=>{for(let i=0;i<n;i++){const a=rnd()*6.28,r=Math.sqrt(rnd());h+=`<circle cx="${(cx0+Math.cos(a)*r*rx).toFixed(1)}" cy="${(cy0+Math.sin(a)*r*ry).toFixed(1)}" r="${(.9+rnd()*1.2).toFixed(1)}" fill="${ci?"#d21034":"#1f9a6e"}" opacity=".75" class="dt" style="animation-delay:${(rnd()*2.5).toFixed(2)}s"/>`}});
+  h+=`<path d="M52 36 Q80 6 106 76" fill="none" stroke="#e8b84a" stroke-width="1.4" stroke-dasharray="3 3" class="arc"/><text x="26" y="62" class="mt">Paris</text><text x="98" y="104" class="mt">Alger</text>`;
+  m.innerHTML=h;
+}
+
+function render(){
+  if(step<0)return intro();
+  if(step>=total)return finale();
+  const q=Q[step],v=ans[q.id];
+  let body="";
+  if(q.type==="one"||q.type==="multi"){
+    const sel=q.type==="multi"?(v||[]):[v];
+    body=`<div class="opts ${q.cls||""}">`+q.o.map((o,i)=>`<button class="opt ${sel.includes(o)?"on":""}" style="--i:${i}" onclick="pick(${i},this)">${esc(o)}</button>`).join("")+`</div>`;
+  }else if(q.type==="select"){
+    body=`<select onchange="setv(this.value)"><option value="">Choisir…</option>${q.o.map(o=>`<option ${v===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  }else if(q.type==="text"){
+    body=`<textarea placeholder="${esc(q.ph||"")}" oninput="setv(this.value,true)">${esc(v||"")}</textarea>`;
+  }else if(q.type==="scale"){
+    body=`<div class="stars">${[1,2,3,4,5].map(n=>`<button class="${v>=n?"on":""}" onclick="setv(${n});render()">⭐</button>`).join("")}</div><div class="lbl"><span>${q.lo}</span><span>${q.hi}</span></div>`;
+  }
+  if(q.extra)body+=`<input type="text" maxlength="80" placeholder="${esc(q.extra.ph)}" value="${esc(ans[q.extra.id]||"")}" oninput="ans['${q.extra.id}']=this.value;save()">`;
+  app.innerHTML=header()+`<div class="card fresh ${dir<0?"back":""}" id="c"><div class="emoji">${q.e}</div>${q.t?`<p style="margin:6px 0 0;font-weight:700;color:var(--g3);font-size:12px;text-transform:uppercase;letter-spacing:.5px">${q.t}</p>`:""}<h2>${q.q}</h2>${q.hint?`<div class="hint">${q.hint}</div>`:`<div style="height:6px"></div>`}${body}${(q.optional||q.type==="text")?`<button class="skip" onclick="go(step+1)">Passer cette question</button>`:`<button class="skip" onclick="go(step+1)">Je préfère ne pas répondre</button>`}</div>`;
+  setTimeout(()=>{const c=$("#c");if(c)c.classList.remove("fresh")},1600);
+  nav.style.display="flex";
+  nav.innerHTML=`<button class="btn ghost" onclick="go(step-1)">←</button><button class="btn" onclick="go(step+1)" id="nx">${step===total-1?"Terminer":"Continuer"}</button>`;
+}
+function pick(i,el){
+  const q=Q[step],o=q.o[i];
+  if(q.type==="one"){ans[q.id]=o;save();document.querySelectorAll(".opt").forEach(b=>b.classList.remove("on"));el.classList.add("on");boost(2.5);if(!q.extra)setTimeout(()=>go(step+1),450);return}
+  const a=ans[q.id]||[];const k=a.indexOf(o);
+  if(k>=0){a.splice(k,1);el.classList.remove("on")}
+  else{if(q.max&&a.length>=q.max){const old=a.shift();document.querySelectorAll(".opt").forEach(b=>{if(b.textContent===old)b.classList.remove("on")})}a.push(o);el.classList.add("on");boost(1.8)}
+  ans[q.id]=a;save();
+}
+function setv(v,quiet){ans[Q[step].id]=v;save();}
+function go(n){
+  if(busy)return;
+  dir=n>=step?1:-1;
+  const c=$("#c");
+  if(c){busy=true;c.classList.add(dir>0?"leave":"leaveb");boost(5);setTimeout(()=>{step=n;render();scrollTo(0,0);busy=false},300)}
+  else{step=n;render();scrollTo(0,0)}
+}
+
+function finale(){
+  nav.style.display="none";
+  app.innerHTML=header()+`<div class="card" id="c"><div class="emoji">🎉</div><h2>Dernière étape !</h2><p>Merci d'avoir pris ce temps. Dites-nous comment vous appeler.</p>
+  <label style="font-size:13px;font-weight:700">Prénom ou pseudo *</label>
+  <input type="text" id="pn" maxlength="60" placeholder="Ex : Samy, Yacine, Nour…" value="${esc(ans._prenom||"")}" oninput="ans._prenom=this.value;save()">
+  <div style="height:10px"></div>
+  <label style="font-size:13px;font-weight:700">E-mail <span style="font-weight:400;color:var(--mu)">(facultatif)</span></label>
+  <input type="email" id="em" maxlength="200" placeholder="Pour recevoir le bilan du sondage" value="${esc(ans._email||"")}" oninput="ans._email=this.value;save()">
+  <p class="hint" style="margin-top:6px">Uniquement pour vous envoyer le bilan. Aucune obligation, vous pouvez laisser vide.</p>
+  <div class="err" id="er"></div>
+  <button class="btn" style="width:100%;margin-top:8px" id="sb" onclick="submit()">Envoyer mes réponses 🇩🇿</button>
+  <button class="skip" onclick="go(total-1)">← Revenir aux questions</button></div>`;
+}
+
+async function submit(){
+  const p=(ans._prenom||"").trim(),e=(ans._email||"").trim();
+  const er=$("#er");
+  if(!p){er.textContent="Merci d'indiquer un prénom ou un pseudo.";return}
+  if(e&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent="Cet e-mail ne semble pas valide.";return}
+  const sb=$("#sb");sb.disabled=true;sb.textContent="Envoi…";
+  const rep={};Object.keys(ans).forEach(k=>{if(k[0]!=="_"&&ans[k]!==""&&!(Array.isArray(ans[k])&&!ans[k].length))rep[k]=ans[k]});
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/sondage_communaute",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({prenom:p,email:e||null,reponses:rep,source:new URLSearchParams(location.search).get("s")||null})});
+    if(!r.ok)throw new Error(r.status);
+    try{localStorage.removeItem("sdz");localStorage.setItem("sdz_done","1")}catch(_){}
+    thanks(p);
+  }catch(x){sb.disabled=false;sb.textContent="Envoyer mes réponses 🇩🇿";er.textContent="Oups, l'envoi a échoué. Vos réponses sont gardées, réessayez."}
+}
+function thanks(p){
+  app.innerHTML=`<div class="card hero">${FLAG}<h1>Merci ${esc(p)} 🙏</h1><p>Vos réponses sont bien enregistrées. Elles vont aider la communauté à mieux comprendre ses vrais besoins.</p><p>Une fois assez de réponses reçues, l'analyse sera classée par thèmes et un <b>bilan</b> sera partagé avec tout le monde.</p><button class="btn" style="width:100%" onclick="share()">Partager le sondage 📲</button><div class="foot">Mis à disposition par PaceApp, par la communauté, pour la communauté.</div></div>`;
+  confetti();
+}
+function share(){
+  const u=location.origin+location.pathname,t="Sondage de la communauté : entreprendre et revenir en Algérie 🇩🇿 (5 min, gratuit)";
+  if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(()=>{});
+  else{navigator.clipboard?.writeText(t+" "+u);alert("Lien copié !")}
+}
+function confetti(){
+  const c=document.createElement("div");c.className="conf";const cols=["#006233","#d21034","#e8b84a","#1f9a6e","#fff"];
+  for(let i=0;i<70;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.background=cols[i%5];s.style.border="1px solid rgba(0,0,0,.08)";s.style.animationDuration=(2+Math.random()*2.2)+"s";s.style.animationDelay=Math.random()*.6+"s";c.appendChild(s)}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),5200);
+}
+
+/* ---------- Admin (#admin) ---------- */
+let token=null,rows=[],open={};
+function adminLogin(msg,step2){
+  nav.style.display="none";
+  app.innerHTML=`<div class="card"><h2>🔐 Espace admin</h2><p>Réservé à l'administrateur. Un code vous est envoyé par e-mail.</p><input type="email" id="ae" placeholder="E-mail" value="${ADMIN_EMAIL}" ${step2?"readonly":""}>${step2?`<input type="text" id="ap" inputmode="numeric" autocomplete="one-time-code" placeholder="Code reçu par e-mail">`:""}<div class="err">${msg||""}</div><button class="btn" style="width:100%;margin-top:8px" onclick="${step2?"adminDo()":"adminCode()"}">${step2?"Se connecter":"Recevoir le code"}</button></div>`;
+}
+async function adminCode(){
+  const e=$("#ae").value.trim();
+  const r=await fetch(SB_URL+"/auth/v1/otp",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:e,create_user:false})});
+  if(!r.ok)return adminLogin("Impossible d'envoyer le code.");
+  adminLogin("Code envoyé, vérifiez votre boîte mail.",true);
+}
+async function adminDo(){
+  const r=await fetch(SB_URL+"/auth/v1/verify",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({type:"email",email:$("#ae").value.trim(),token:$("#ap").value.trim()})});
+  const j=await r.json();
+  if(!j.access_token)return adminLogin("Code incorrect ou expiré.",true);
+  token=j.access_token;
+  const q=await fetch(SB_URL+"/rest/v1/sondage_communaute?select=*&order=created_at.desc&limit=5000",{headers:{apikey:SB_KEY,Authorization:"Bearer "+token}});
+  rows=await q.json();
+  if(!Array.isArray(rows))return adminLogin("Accès refusé.");
+  adminView();
+}
+function cnt(id){const m={};rows.forEach(r=>{const v=r.reponses?.[id];(Array.isArray(v)?v:v?[v]:[]).forEach(x=>m[x]=(m[x]||0)+1)});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function adminView(){
+  const n=rows.length,em=rows.filter(r=>r.email).length,w=rows.filter(r=>Date.now()-new Date(r.created_at)<6048e5).length;
+  const top=(cnt("region")[0]||["–"])[0];
+  let h=`<div class="top"><div class="brand">${MINIFLAG}<span>Admin sondage</span></div><button class="btn sm ghost" onclick="csv()">CSV</button></div>
+  <div class="kpis"><div class="kpi"><b>${n}</b><span>Réponses</span></div><div class="kpi"><b>${em}</b><span>E-mails (${n?Math.round(em/n*100):0} %)</span></div><div class="kpi"><b>${w}</b><span>7 derniers jours</span></div><div class="kpi"><b style="font-size:14px">${esc(top)}</b><span>Région n°1</span></div></div>`;
+  Q.forEach(q=>{
+    if(q.type==="text"){
+      const t=rows.filter(r=>r.reponses?.[q.id]);const lim=open[q.id]?t.length:5;
+      h+=`<div class="card q"><h3>${q.e} ${q.q}</h3><small style="color:var(--mu)">${t.length} réponses</small>`+t.slice(0,lim).map(r=>`<div class="txt">${esc(r.reponses[q.id])}<br><small>— ${esc(r.prenom)}</small></div>`).join("")+(t.length>5?`<button class="btn sm ghost" onclick="open['${q.id}']=!open['${q.id}'];adminView()">${open[q.id]?"Réduire":"Tout voir ("+t.length+")"}</button>`:"")+`</div>`;
+    }else{
+      const c=cnt(q.id);if(!c.length)return;const mx=c[0][1];const lim=open[q.id]?c.length:5;
+      h+=`<div class="card q"><h3>${q.e} ${q.q}</h3>`+c.slice(0,lim).map(([k,v])=>`<div class="row"><span class="n">${esc(k)}</span><span class="b"><i style="width:${v/mx*100}%"></i></span><span class="v">${v} · ${Math.round(v/n*100)}%</span></div>`).join("")+(c.length>5?`<button class="btn sm ghost" style="margin-top:6px" onclick="open['${q.id}']=!open['${q.id}'];adminView()">${open[q.id]?"Réduire":"Tout voir ("+c.length+")"}</button>`:"")+`</div>`;
+    }
+  });
+  app.innerHTML=h;
+}
+function csv(){
+  const ks=Q.map(q=>q.id).concat(["ville","competence"]);
+  const L=[["date","prenom","email",...ks].join(";")].concat(rows.map(r=>[r.created_at,r.prenom,r.email||"",...ks.map(k=>{const v=r.reponses?.[k];return Array.isArray(v)?v.join(" | "):(v??"")})].map(x=>'"'+String(x).replace(/"/g,'""').replace(/\n/g," ")+'"').join(";")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv"}));a.download="sondage.csv";a.click();
+}
+
+/* ---------- FX : neige dorée + profondeur ---------- */
+const cv=document.getElementById("fx"),cx=cv.getContext("2d");
+let W,H,DPR=Math.min(devicePixelRatio||1,2),P=[],speed=1,tpx=0,px=0;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);P=[];const n=W<500?60:100;for(let i=0;i<n;i++)P.push(mk(true))}
+function mk(init){const z=Math.random(),r=Math.random();return{x:Math.random()*W,y:init?Math.random()*H:-24,z,r:1+z*3.4,vy:.3+z*1,ph:Math.random()*6.28,sw:.3+Math.random()*.8,st:r<.13,rot:Math.random()*6,col:r<.06?"210,16,52":(r<.3?"232,184,74":"255,255,255")}}
+function star(x,y,R,rot){cx.beginPath();for(let i=0;i<10;i++){const a=rot+i*Math.PI/5-Math.PI/2,rr=i%2?R*.42:R;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.closePath();cx.fill()}
+function boost(n){speed=Math.max(speed,n)}
+function loop(){
+  cx.clearRect(0,0,W,H);px+=(tpx-px)*.06;
+  speed+=(1-speed)*.035; /* ralentit en douceur à l'arrivée */
+  for(const p of P){
+    p.y+=p.vy*speed;p.ph+=.012;p.rot+=.01*speed;
+    p.x+=Math.sin(p.ph)*p.sw*(.4+p.z)+px*p.z*.12;
+    if(p.y>H+24||p.x<-30||p.x>W+30){Object.assign(p,mk(false));if(p.x<-30||p.x>W+30)p.x=Math.random()*W}
+    cx.globalAlpha=.25+p.z*.65;cx.fillStyle="rgb("+p.col+")";
+    if(p.z>.7){cx.shadowColor="rgba("+p.col+",.9)";cx.shadowBlur=10}else cx.shadowBlur=0;
+    if(p.st)star(p.x,p.y,p.r*2.1,p.rot);else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+  }
+  cx.globalAlpha=1;requestAnimationFrame(loop);
+}
+addEventListener("resize",size);size();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)loop();
+/* inclinaison 3D de la carte selon le doigt / la souris */
+addEventListener("pointermove",e=>{
+  tpx=(e.clientX/W-.5)*40;
+  if(e.pointerType!=="mouse")return;
+  const c=$("#c");if(!c||c.classList.contains("leave")||c.classList.contains("leaveb"))return;
+  c.style.setProperty("--ry",((e.clientX/W-.5)*4).toFixed(2)+"deg");
+  c.style.setProperty("--rx",(-(e.clientY/H-.5)*3).toFixed(2)+"deg");
+},{passive:true});
+addEventListener("pointerleave",()=>{tpx=0;const c=$("#c");if(c){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+
+if(location.hash==="#admin")adminLogin();
+else render();
+</script>
+</body>
+</html>
