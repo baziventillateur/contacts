@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d2e">
-<title>Sondage de la communauté – Entreprendre & revenir en Algérie</title>
+<title>Form DZ – Sondage : entreprendre & revenir en Algérie</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="Form DZ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Form DZ">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://contacts.paceapp.fr/sondage/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -18,6 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta property="og:title" content="Sondage : entreprendre et revenir en Algérie 🇩🇿">
 <meta property="og:description" content="5 minutes pour dire ce dont la communauté a vraiment besoin. Gratuit, par la communauté, pour la communauté.">
 <style>
@@ -244,7 +250,7 @@ function intro(){
   nav.style.display="flex";
   nav.innerHTML=`<button class="btn" onclick="go(0)">C'est parti 🚀</button>`;
   const bars=[["Une affaire clé en main",62],["Un investisseur",48],["Un mentor / conseil",41],["Un contact local de confiance",37]];
-  app.innerHTML=`<div class="top"><div class="brand">${MINIFLAG}<span>Sondage communauté</span></div></div>
+  app.innerHTML=`<div class="top"><div class="brand">${MINIFLAG}<span>Form DZ</span></div></div>
   <div class="card hero" id="c">
     ${FLAG}
     <h1>Entreprendre & revenir en Algérie</h1>
@@ -276,7 +282,7 @@ function intro(){
     <div class="rec"><span>🎯</span><div><b>Des recommandations sur mesure</b><br>Selon votre profil, vos freins et vos besoins, nous vous orienterons : contacts, démarches, formats de projet, personnes à rencontrer, en nous appuyant sur ce que veut vraiment la communauté.</div></div>
     <div class="rec"><span>🤝</span><div><b>Des rencontres utiles</b><br>Découvrez qui cherche ce que vous proposez (et inversement).</div></div>
   </div>
-  <div class="foot" style="color:rgba(255,255,255,.7)">Seul un prénom ou pseudo est demandé. E-mail facultatif.</div>`;
+  <div class="foot" style="color:rgba(255,255,255,.7)">Seul un prénom ou pseudo est demandé. E-mail facultatif. Votre ville approximative (via votre connexion) sert uniquement aux statistiques.</div>`;
   document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,sf=el.dataset.s||"",t0=performance.now()+500,d=1700;
     const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,4);el.textContent=Math.round(n*e).toLocaleString("fr-FR")+(k>0?sf:"");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
   const m=document.getElementById("map");let h="";const rnd=(()=>{let x=7;return()=>(x=(x*9301+49297)%233280)/233280})();
@@ -320,6 +326,7 @@ function go(n){
   if(busy)return;
   dir=n>=step?1:-1;
   if(!t0&&n>=0)t0=Date.now();
+  setTimeout(ping,350);
   const c=$("#c");
   play("page");
   if(c){busy=true;c.classList.add(dir>0?"leave":"leaveb");boost(5);setTimeout(()=>{step=n;render();scrollTo(0,0);busy=false},300)}
@@ -348,7 +355,7 @@ async function submit(){
   if(e&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent="Cet e-mail ne semble pas valide.";return}
   const sb=$("#sb");sb.disabled=true;sb.textContent="Envoi…";
   if(($("#hp").value||"").trim()){thanks(p,!!e);return}
-  const rep={_t:Math.max(Date.now()-(t0||Date.now()),0)};Object.keys(ans).forEach(k=>{if(k[0]!=="_"&&ans[k]!==""&&!(Array.isArray(ans[k])&&!ans[k].length))rep[k]=ans[k]});
+  const rep={_t:Math.max(Date.now()-(t0||Date.now()),0),_sid:SID};Object.keys(ans).forEach(k=>{if(k[0]!=="_"&&ans[k]!==""&&!(Array.isArray(ans[k])&&!ans[k].length))rep[k]=ans[k]});
   try{
     const r=await fetch(SB_URL+"/rest/v1/sondage_communaute",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({prenom:p,email:e||null,reponses:rep,source:new URLSearchParams(location.search).get("s")||null})});
     if(!r.ok){const tx=await r.text().catch(()=>"");throw new Error(tx)}
@@ -373,9 +380,10 @@ function thanks(p,mail){
   <button class="btn" style="width:100%" onclick="share()">Partager le sondage 📲</button>
   <button class="btn ghost" style="width:100%;margin-top:8px" onclick="restart()">↺ Recommencer un nouveau sondage</button>
   <div class="foot">Mis à disposition par PaceApp, par la communauté, pour la communauté.</div></div>`;
-  nav.style.display="none";confetti();play("done");
+  nav.style.display="none";window._done=true;confetti();play("done");
+  if(DEF){const bt=document.createElement("button");bt.className="btn ghost";bt.style.cssText="width:100%;margin-top:8px";bt.textContent="📲 Installer Form DZ sur mon téléphone";bt.onclick=installApp;document.querySelector("#c .foot").before(bt)}
 }
-function restart(){ans={};try{localStorage.removeItem("sdz")}catch(e){}_pp=0;dir=1;t0=0;step=-1;render();scrollTo(0,0)}
+function restart(){window._done=false;ans={};try{localStorage.removeItem("sdz")}catch(e){}_pp=0;dir=1;t0=0;step=-1;render();scrollTo(0,0)}
 function share(){
   const u=location.origin+location.pathname,t="Sondage de la communauté : entreprendre et revenir en Algérie 🇩🇿 (5 min, gratuit)";
   if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(()=>{});
@@ -425,6 +433,14 @@ function csv(){
   const L=[["date","prenom","email",...ks].join(";")].concat(rows.map(r=>[r.created_at,r.prenom,r.email||"",...ks.map(k=>{const v=r.reponses?.[k];return Array.isArray(v)?v.join(" | "):(v??"")})].map(x=>'"'+String(x).replace(/"/g,'""').replace(/\n/g," ")+'"').join(";")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv"}));a.download="sondage.csv";a.click();
 }
+
+/* ---------- Présence en direct (ville approximative, anonyme) + installation ---------- */
+let SID;try{SID=sessionStorage.getItem("sdz_sid");if(!SID){SID=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));sessionStorage.setItem("sdz_sid",SID)}}catch(e){SID=String(Date.now())+Math.random().toString(16).slice(2)}
+function ping(){if(document.hidden||window._done)return;try{fetch(SB_URL+"/functions/v1/sondage",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify({a:"ping",sid:SID,step:step}),keepalive:true}).catch(()=>{})}catch(e){}}
+setInterval(ping,15000);document.addEventListener("visibilitychange",ping);setTimeout(ping,400);
+let DEF=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();DEF=e});
+function installApp(){if(DEF){DEF.prompt();DEF=null}}
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{}));
 
 /* ---------- SON : synthétisé, pré-rendu au chargement (aucun retard) ---------- */
 const SFX={ctx:null,b:{},on:true};
@@ -489,7 +505,7 @@ addEventListener("pointermove",e=>{
 },{passive:true});
 addEventListener("pointerleave",()=>{tpx=0;const c=$("#c");if(c){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
 
-if(location.hash==="#admin")adminLogin();
+if(location.hash==="#admin")location.replace("admin/");
 else render();
 </script>
 </body>
