@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:560px;height:300px;overflow:hidden;font-family:"DM Sans",Arial,sans-serif;color:#1B2440}
+.scene{display:none;position:relative;width:560px;height:300px;overflow:hidden;
+ background:radial-gradient(120% 90% at 25% 0%,#24489E 0%,#17337A 45%,#0E2054 100%)}
+.scene:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+body[data-scene="note"] #note,body[data-scene="suivi"] #suivi,body[data-scene="courrier"] #courrier,body[data-scene="trio"] #trio{display:block}
+.card{position:absolute;background:#fff;border-radius:14px;box-shadow:0 3px 0 #C9D2E6,0 22px 40px -10px rgba(4,10,35,.75)}
+[data-s]{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .28s ease,transform .32s cubic-bezier(.2,1.3,.4,1)}
+[data-s].v{opacity:1;transform:none}
+[data-h]{transition:opacity .2s}
+[data-h].g{opacity:0}
+.kick{font-size:9.5px;color:#8A93AD;letter-spacing:.3px}
+.h{font-weight:800;font-size:17px;letter-spacing:-.2px;color:#101B36}
+.row{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.25;margin-top:9px}
+.cb{flex:none;width:16px;height:16px;border-radius:5px;border:2px solid #C4CCE0;background:#fff;position:relative;transition:all .2s}
+.cb svg{position:absolute;left:0;top:0;width:12px;height:12px;opacity:0;transition:opacity .15s}
+.row.done .cb{background:#14306E;border-color:#14306E}.row.done .cb svg{opacity:1}
+.row.done span{color:#9AA2B8;text-decoration:line-through}
+.pill{display:inline-block;white-space:nowrap;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:99px}
+.y{background:#FFE9A8;color:#7A5200}.g1{background:#D8F5E3;color:#0F6B3C}.r{background:#FFDAD6;color:#A11A12}.b{background:#DDE6FB;color:#1E3B8A}
+.chip{position:absolute;background:#101B36;color:#fff;border-radius:11px;padding:8px 11px;font-size:11px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 3px 0 #050A1C,0 16px 26px -8px rgba(0,0,0,.7)}
+.chip i{flex:none;width:22px;height:22px;border-radius:7px;background:#FFC83A;display:grid;place-items:center;color:#101B36;font-style:normal;font-weight:900}
+.chip small{display:block;font-weight:500;color:#B9C3E0;font-size:9.5px}
+.tile{flex:1;border-radius:10px;padding:6px 10px;background:#F2F5FB;box-shadow:inset 0 -2px 0 #DCE3F1}
+.tile b{display:block;font-size:20px;font-weight:800;line-height:1.05}.tile span{font-size:9.5px;color:#66708C;font-weight:600}
+.dos{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid #E3E8F3;box-shadow:0 2px 0 #E3E8F3;margin-top:7px;font-size:12px;font-weight:600}
+.dos small{display:block;font-weight:500;color:#8A93AD;font-size:9.5px}
+.swap{position:relative;display:inline-block;height:18px;min-width:92px;text-align:right}.swap>*{position:absolute;right:0;top:0}
+.ln{height:5px;border-radius:3px;background:#DDE3F0;margin-top:7px}
+.stamp{position:absolute;border:2.5px solid #C2261C;color:#C2261C;font-weight:900;font-size:11px;letter-spacing:.8px;padding:5px 9px;border-radius:7px;transform:rotate(-9deg);background:rgba(255,255,255,.85)}
+.stamp[data-s]{transform:rotate(-9deg) scale(1.7)}.stamp[data-s].v{transform:rotate(-9deg)}
+.tl{display:flex;gap:9px;align-items:flex-start;margin-top:11px;font-size:12px;font-weight:700}
+.tl i{flex:none;width:20px;height:20px;border-radius:50%;background:#1FA463;display:grid;place-items:center;box-shadow:0 3px 0 #13774A}
+.tl small{display:block;font-weight:500;color:#8A93AD;font-size:9.5px}
+.mod{position:absolute;width:150px;height:176px;border-radius:16px;padding:12px;color:#101B36;box-shadow:0 4px 0 rgba(0,0,0,.25),0 24px 36px -12px rgba(2,8,30,.8)}
+.mod b{display:block;font-size:15px;font-weight:800}.mod .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:8px;background:rgba(255,255,255,.75);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.mod .ln{background:rgba(16,27,54,.16)}
+.free{position:absolute;background:linear-gradient(180deg,#FFE27A,#FFC83A);color:#101B36;font-weight:900;font-size:22px;letter-spacing:.5px;padding:7px 16px;border-radius:12px;box-shadow:0 5px 0 #C98500,0 18px 26px -8px rgba(0,0,0,.6)}
+.free small{font-size:10px;font-weight:700;margin-left:6px;letter-spacing:0}
+.free[data-s]{transform:rotate(-5deg) scale(1.6)}.free[data-s].v{transform:rotate(-5deg)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="ck" viewBox="0 0 16 16"><path d="M3.6 8.4l2.9 2.9 5.9-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<div class="scene" id="note">
+ <div class="card" style="right:26px;top:22px;width:150px;height:118px;transform:rotate(6deg);overflow:hidden;padding:0" data-s="3">
+  <svg viewBox="0 0 150 118" width="150" height="118"><rect width="150" height="118" fill="#BFD6F2"/><rect y="78" width="150" height="40" fill="#C9B79A"/><rect x="18" y="38" width="62" height="56" fill="#E9EDF3" stroke="#9AA7BD"/><g fill="#9AA7BD"><rect x="26" y="46" width="12" height="10"/><rect x="44" y="46" width="12" height="10"/><rect x="62" y="46" width="12" height="10"/><rect x="26" y="62" width="12" height="10"/><rect x="44" y="62" width="12" height="10"/><rect x="62" y="62" width="12" height="10"/></g><path d="M112 96V20M112 22h-34M112 22h20M84 22v14" stroke="#F0A60C" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="56" cy="67" r="13" fill="none" stroke="#E5243B" stroke-width="3"/><path d="M96 54L71 64" stroke="#E5243B" stroke-width="3" stroke-linecap="round"/></svg>
+ </div>
+ <div class="card" style="left:92px;top:26px;width:330px;padding:16px 18px 16px;transform:rotate(-2.2deg)">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="kick">Bâtiment B › Comptes rendus</span><span class="pill y" data-s="5">Hors réseau</span></div>
+  <div class="h" style="margin-top:3px">Réunion de chantier n° 14</div>
+  <div class="row" data-d="1"><div class="cb"><svg><use href="#ck"/></svg></div><span>Réservations dalle haute R+2 validées</span></div>
+  <div class="row" data-d="2"><div class="cb"><svg><use href="#ck"/></svg></div><span>Coulage du voile V12 calé à jeudi</span></div>
+  <div class="row"><div class="cb"></div><span>Douilles M16 insuffisantes : quelle solution ?</span></div>
+  <div class="row"><div class="cb"></div><span>Plan de calepinage façade à recevoir</span></div>
+  <div data-s="4" style="margin-top:11px;padding:8px 11px;border-radius:9px;background:#FFF7DC;border:1px solid #F3E0A6;font-size:12.5px"><span style="color:#1F7A4D;font-weight:700">Béton dalle</span>&nbsp; 12 × 18 × 0,20 = <b style="color:#1F7A4D">43,20 m³</b></div>
+ </div>
+ <div class="chip" style="left:26px;bottom:20px" data-s="6"><i>→</i><div>2 points encore ouverts<small>à suivre jusqu'au bout</small></div></div>
+</div>
+
+<div class="scene" id="suivi">
+ <div class="card" style="left:66px;top:14px;width:384px;padding:12px 15px 13px;transform:rotate(1.4deg)">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="kick">Suivi</div><div class="h">Chantier R+5 · Bâtiment B</div></div><span class="pill b">Cette semaine</span></div>
+  <div style="display:flex;gap:8px;margin-top:8px">
+   <div class="tile"><b style="color:#1E3B8A">6</b><span>En cours</span></div>
+   <div class="tile"><b style="color:#C2261C"><span class="swap" style="min-width:14px;height:21px;text-align:left"><span data-h="2" style="left:0;right:auto;font-size:20px;color:#C2261C">2</span><span data-s="2" style="left:0;right:auto;font-size:20px;color:#C2261C">1</span></span></b><span>Bloqués</span></div>
+   <div class="tile"><b style="color:#0F6B3C"><span class="swap" style="min-width:26px;height:21px;text-align:left"><span data-h="2" style="left:0;right:auto;font-size:20px;color:#0F6B3C">14</span><span data-s="2" style="left:0;right:auto;font-size:20px;color:#0F6B3C">15</span></span></b><span>Réglés</span></div>
+  </div>
+  <div class="dos"><div>Réserve escalier R+2<small>Lot gros œuvre</small></div><span class="swap"><span class="pill r" data-h="1">Bloqué</span><span class="pill g1" data-s="1">Réglé ✓</span></span></div>
+  <div class="dos"><div>Douilles M16 à commander<small>Échéance demain</small></div><span class="pill y">En cours</span></div>
+  <div class="dos"><div>Plan de calepinage façade<small>Attendu depuis le 24/11</small></div><span class="swap"><span class="pill y" data-h="3">En cours</span><span class="pill r" data-s="3">En retard · 3 j</span></span></div>
+ </div>
+ <div class="chip" style="right:10px;top:136px" data-s="4"><i>!</i><div>Douilles M16<small>Échéance demain</small></div></div>
+</div>
+
+<div class="scene" id="courrier">
+ <div class="card" style="left:44px;top:24px;width:214px;height:248px;padding:18px 18px;transform:rotate(-3deg);border-radius:8px">
+  <div class="kick" style="text-align:right">Argenteuil, le 15 décembre</div>
+  <div class="h" style="font-size:14px;margin-top:12px">Mise en demeure</div>
+  <div class="kick" style="margin-top:2px">Objet : reprise des réserves, lot n° 4</div>
+  <div data-s="1"><div class="ln" style="margin-top:14px"></div><div class="ln"></div><div class="ln" style="width:82%"></div></div>
+  <div data-s="2"><div class="ln" style="margin-top:14px"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:60%"></div></div>
+  <div data-s="2" style="margin-top:18px;font-size:10px;color:#66708C;text-align:right;font-style:italic">Le conducteur de travaux</div>
+  <div class="stamp" style="left:26px;bottom:20px" data-s="3">RECOMMANDÉ AR</div>
+ </div>
+ <div class="card" style="right:34px;top:54px;width:226px;padding:14px 16px 16px;transform:rotate(2deg)">
+  <div class="kick">Courriers › Suivi</div><div class="h" style="font-size:15px">Entreprise Lot 4</div>
+  <div class="tl" data-s="4"><i><svg width="12" height="12"><use href="#ck"/></svg></i><div>Envoyé depuis PaceApp<small>sans passer par La Poste</small></div></div>
+  <div class="tl" data-s="5"><i><svg width="12" height="12"><use href="#ck"/></svg></i><div>Distribué<small>remis contre signature</small></div></div>
+  <div class="tl" data-s="6"><i><svg width="12" height="12"><use href="#ck"/></svg></i><div>Accusé de réception reçu<small>rangé avec le courrier</small></div></div>
+ </div>
+</div>
+
+<div class="scene" id="trio">
+ <div class="mod" style="left:52px;top:84px;background:linear-gradient(180deg,#FFF3C9,#FFDD7A);transform:rotate(-8deg)" data-s="1"><div class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="2" fill="none" stroke="#7A5200" stroke-width="2"/><path d="M6 6h6M6 9h6M6 12h3" stroke="#7A5200" stroke-width="1.6" stroke-linecap="round"/></svg></div><b>Notes</b><div class="ln" style="margin-top:10px"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div><div style="margin-top:12px;font-size:10px;font-weight:700;color:#7A5200">Comptes rendus, photos, métrés</div></div>
+ <div class="mod" style="left:205px;top:68px;background:linear-gradient(180deg,#E3EBFF,#B9CBFA);transform:rotate(1.5deg)" data-s="2"><div class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 14l4-5 3 3 5-7" fill="none" stroke="#1E3B8A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Suivi</b><div class="ln" style="margin-top:10px"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div style="margin-top:12px;font-size:10px;font-weight:700;color:#1E3B8A">Réserves, relances, échéances</div></div>
+ <div class="mod" style="left:358px;top:84px;background:linear-gradient(180deg,#D9F6F1,#A5E3DA);transform:rotate(8deg)" data-s="3"><div class="ico"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="10" rx="2" fill="none" stroke="#0F6B62" stroke-width="2"/><path d="M3 5.5l6 4.5 6-4.5" fill="none" stroke="#0F6B62" stroke-width="1.8" stroke-linecap="round"/></svg></div><b>Courriers</b><div class="ln" style="margin-top:10px"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:50%"></div><div style="margin-top:12px;font-size:10px;font-weight:700;color:#0F6B62">Recommandés avec AR en ligne</div></div>
+ <div class="free" style="left:150px;top:16px" data-s="4">GRATUIT<small>sans carte bancaire</small></div>
+</div>
+<script>
+function setStep(k){document.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('v',+e.dataset.s<=k));
+ document.querySelectorAll('[data-h]').forEach(e=>e.classList.toggle('g',+e.dataset.h<=k));
+ document.querySelectorAll('[data-d]').forEach(e=>e.classList.toggle('done',+e.dataset.d<=k));}
+</script></body></html>
