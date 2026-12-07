@@ -111,11 +111,11 @@ function bars(list,total,key){
   return list.slice(0,lim).map(([k,v])=>`<div class="row" title="${esc(k)} : ${v}"><span class="n">${esc(k)}</span><span class="b"><i style="width:${Math.max(3,v/mx*100)}%"></i></span><span class="v">${v} · ${Math.round(v/total*100)}%</span></div>`).join("")
    +(list.length>5?`<button class="btn more" onclick="tg('${key}')">${open[key]?"Réduire":"Tout voir ("+list.length+")"}</button>`:"");
 }
-function tg(k){open[k]=!open[k];renderAll(true)}
+function tg(k){open[k]=!open[k];renderAll(true);renderRZ()}
 /* ---------- rendu ---------- */
 function shell(){
   $("#app").innerHTML=`<div class="top"><b>🇩🇿 Form DZ · Admin</b><span class="pill off" id="lp"><i></i><span id="lpn">0 en ligne</span></span><button class="ib" id="nb" title="Notifications" onclick="notif()">🔔</button><button class="ib" title="Actualiser" onclick="poll()">↻</button><button class="ib" title="Quitter" onclick="out()">⎋</button></div>
-  <div class="wrap"><div id="live"></div><div id="kpi"></div><div id="ins"></div><div id="chart"></div><div id="qs"></div>
+  <div class="wrap"><div id="live"></div><div id="kpi"></div><div id="rz"></div><div id="ins"></div><div id="chart"></div><div id="qs"></div>
   <div class="card"><h3>👥 Répondants <button class="btn" onclick="csv()">Export CSV</button></h3><input type="search" id="sq" placeholder="Rechercher un prénom, une ville, un e-mail…" oninput="rows()"><div id="rows"></div></div>
   <div id="txt"></div><div style="text-align:center;color:var(--mu);font-size:11px;margin:6px 0 30px">Actualisation automatique toutes les 8 s</div></div>`;
   $("#nb").classList.toggle("on",notifOn);
@@ -193,6 +193,25 @@ async function notif(){
   else toast("Notifications non supportées ici.");
   $("#nb").classList.toggle("on",notifOn);
 }
+
+/* ---------- Réseau DZ ---------- */
+let RZ=null;const RZC={notaire:"⚖️ Notaire",avocat:"👨‍⚖️ Avocat",medecin:"🩺 Médecin",investisseur:"💰 Investisseur",immobilier:"🏗️ BTP/immo",finance:"📊 Finance",tech:"💻 Tech",commerce:"🛍️ Commerce",entrepreneur:"🚀 Entrepreneur",formation:"🎓 Formation",artisan:"🛠️ Artisanat",autre:"✨ Autre"};
+async function pollR(){const {s,j}=await call("reseau_data");if(s===200&&j.profils){RZ=j;renderRZ()}}
+function renderRZ(){
+  const el=$("#rz");if(!el||!RZ)return;const P=RZ.profils,t=nowS();
+  const act=P.filter(p=>p.statut==="actif").length,n7=P.filter(p=>t-Date.parse(p.cree_le)<6048e5).length,en=P.filter(p=>t-Date.parse(p.vu_le)<864e5).length;
+  const cat={};P.forEach(p=>cat[p.categorie]=(cat[p.categorie]||0)+1);
+  const cl=Object.entries(cat).sort((a,b)=>b[1]-a[1]);
+  const lim=open.rzp?P.length:5,sl=open.rzs?RZ.signalements.length:3;
+  const k=[[P.length,"Profils"],[n7,"Nouveaux 7 j"],[en,"Actifs 24 h"],[RZ.convs,"Conversations"],[RZ.msgs24,"Messages 24 h"],[RZ.signalements.length,"Signalements"]];
+  el.innerHTML=`<div class="card"><h3>🌍 Réseau DZ <small>${act} actif(s) · ${RZ.msgs} message(s) au total</small></h3>
+  <div class="kp">${k.map(([v,l])=>`<div class="k"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+  ${cl.length?`<div style="margin:0 0 8px">${cl.map(([c,v])=>`<span class="pill" style="background:#e8f3ed;color:#0b3d2e;border-color:#cfe3d8;display:inline-block;margin:0 4px 4px 0">${esc(RZC[c]||c)} · ${v}</span>`).join("")}</div>`:""}
+  ${P.length?P.slice(0,lim).map(p=>`<div class="lv"><span class="t"><b>${esc(p.prenom)}</b> ${esc(RZC[p.categorie]||"")}${p.statut==="suspendu"?' <span style="color:#d21034">· suspendu</span>':""}<small>${esc(p.titre||"")} ${p.ville?"· "+esc(p.ville)+" ("+esc(p.pays||"")+")":""}<br>${p.email?esc(p.email):""} ${p.whatsapp?"· "+esc(p.whatsapp):""} · inscrit il y a ${ago(p.cree_le)}</small></span><span style="display:flex;gap:4px"><button class="btn" onclick="rzSt('${p.user_id}','${p.statut==="actif"?"suspendu":"actif"}')">${p.statut==="actif"?"Suspendre":"Réactiver"}</button><button class="btn" style="color:#b42318" onclick="rzDel('${p.user_id}')">🗑</button></span></div>`).join("")+(P.length>5?`<button class="btn more" onclick="tg('rzp')">${open.rzp?"Réduire":"Tout voir ("+P.length+")"}</button>`:""):'<div style="color:var(--mu)">Aucun profil pour le moment.</div>'}
+  ${RZ.signalements.length?`<h3 style="margin-top:10px">🚩 Signalements</h3>${RZ.signalements.slice(0,sl).map(g=>`<div class="lv"><span class="t"><b>${esc(g.de_nom)}</b> → <b>${esc(g.contre_nom)}</b><small>${esc(g.motif||"")} · il y a ${ago(g.cree_le)}</small></span><button class="btn" onclick="rzSt('${g.contre}','suspendu')">Suspendre</button></div>`).join("")}${RZ.signalements.length>3?`<button class="btn more" onclick="tg('rzs')">${open.rzs?"Réduire":"Tout voir ("+RZ.signalements.length+")"}</button>`:""}`:""}</div>`;
+}
+async function rzSt(id,st){const {s}=await call("reseau_statut",{user_id:id,statut:st});if(s===200){toast(st==="suspendu"?"Profil suspendu":"Profil réactivé");pollR()}}
+async function rzDel(id){if(!confirm("Supprimer ce profil et ses conversations ?"))return;const {s}=await call("reseau_suppr",{user_id:id});if(s===200){toast("Profil supprimé");pollR()}}
 async function poll(){
   const {s,j}=await call("data");
   if(s===401){tok=null;try{sessionStorage.removeItem("fdz_tok")}catch(e){}clearInterval(pollT);return pinScreen("Session expirée, entrez de nouveau le code.")}
@@ -202,7 +221,7 @@ async function poll(){
   const nouv=seen===null?[]:j.rows.filter(r=>!seen.has(r.id));
   D={rows:j.rows,presence:j.presence,visites:j.visites};
   seen=new Set(D.rows.map(r=>r.id));
-  renderAll(false);
+  renderAll(false);pollR();
   nouv.slice(0,3).forEach(r=>{
     chime();toast(`🎉 <b>Nouvelle réponse</b> : ${esc(r.prenom)} (${esc(lieu(r))})`);
     if(notifOn)try{new Notification("Nouvelle réponse au sondage",{body:`${r.prenom} · ${lieu(r)}`,icon:"../icon-192.png"})}catch(e){}
