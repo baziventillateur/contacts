@@ -1,5 +1,5 @@
 // Réseau DZ : coquille de l'appli en cache pour l'installation ; les données passent toujours par le réseau.
-const C='reseaudz-v1';
+const C='reseaudz-v2';
 const SHELL=['./','index.html','favicon.svg','icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

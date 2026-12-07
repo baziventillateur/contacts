@@ -81,13 +81,32 @@ nav.tabs .n{position:absolute;top:6px;left:calc(50% + 6px);min-width:16px;height
 @keyframes slide{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes pop{from{transform:scale(.5) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.rg{margin:6px 0 4px}.rg h3{margin:10px 12px 6px;font-size:15px}
+.hs{display:flex;gap:10px;overflow-x:auto;padding:2px 12px 8px;scroll-snap-type:x proximity;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.cd{flex:none;width:132px;text-align:left;border:0;background:none;padding:0;cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;gap:1px}
+.cd .ph{position:relative;width:132px;height:132px;border-radius:16px;background:var(--g3);color:var(--g);display:grid;place-items:center;font-weight:800;font-size:38px;overflow:hidden;box-shadow:var(--sh);margin-bottom:5px}
+.cd .ph img{width:100%;height:100%;object-fit:cover}.cd .ph em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:10.5px;font-weight:700;background:rgba(7,40,30,.75);color:#fff;padding:1px 7px;border-radius:99px}
+.cd b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cd .su{font-size:11.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;background:#FFF6DC;color:#7a5a00;border:1px solid #ecd9a0;padding:0 6px;border-radius:99px;vertical-align:middle}
+.cd .ph .ex{position:absolute;top:6px;left:6px}
+.st{color:#b8860b;font-weight:700;font-size:12px}.su2{color:var(--mut);font-size:11.5px}.nt{display:block}
+.big{flex:none;width:112px;height:128px;border:0;border-radius:18px;color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer;scroll-snap-align:start;box-shadow:var(--sh)}
+.big i{font-style:normal;font-size:34px}.big b{font-size:14px;line-height:1.2}
+.hero2{scroll-snap-type:x mandatory}
+.une{flex:none;width:86%;scroll-snap-align:center;border:0;border-radius:22px;color:#fff;padding:18px;text-align:left;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:2px;min-height:190px;box-shadow:var(--sh)}
+.une .av.big{width:72px;height:72px;margin:20px 0 6px;background:rgba(255,255,255,.18);color:#fff}.une b{font-size:20px}.une span{font-size:13px;opacity:.95}.une small{font-size:12px;opacity:.85;margin-top:4px}
+.une .lb{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:var(--gold);color:#3b2d00;padding:2px 9px;border-radius:99px}
+.une .ex{position:absolute;top:14px;left:14px}
+.stats{display:flex;gap:8px;margin:12px 0}.stats>div{flex:1;text-align:center;background:var(--g3);border-radius:12px;padding:7px 4px}.stats b{display:block;font-size:16px}.stats span{font-size:11px;color:var(--mut)}
+.avis{margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.avis p{margin:2px 0 0;font-size:13px}
+.sheet .av.big{margin:0 auto}.demo-n{margin:8px 0;padding:8px 10px;border-radius:12px;background:#FFF6DC;color:#7a5a00;font-size:12.5px}
 </style>
 </head>
 <body>
 <div id="app"><p class="empty">Chargement…</p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script>
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 const SB_URL='https://fcfkfuqzgsmckkxqfwuo.supabase.co',SB_KEY='sb_publishable_a3SNrQOSCH20T5sKsJxuAA_s7H4yCSR';
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'reseau-auth'}});
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -157,6 +176,7 @@ async function profilForm(creation){
   <label class="f">Prénom ou pseudo<input id="pn" maxlength="40" required value="${esc(v.prenom||'')}"></label>
   <label class="f">Je suis…<select id="pc">${S.cats.map(c=>`<option value="${esc(c.slug)}" ${c.slug===v.categorie?'selected':''}>${esc(c.emoji)} ${esc(c.nom)}</option>`).join('')}</select></label>
   <label class="f">Titre / activité <span class="o">(ex. Notaire à Alger, Dev Flutter)</span><input id="pt" maxlength="80" value="${esc(v.titre||'')}"></label>
+  <label class="f">Projets réalisés <span class="o">(nombre, optionnel)</span><input id="pj" type="number" min="0" max="99" inputmode="numeric" value="${+v.nb_projets||0}"></label>
   <div class="sug"><label class="f">Ville<input id="pv2" autocomplete="off" placeholder="Tape ta ville…" value="${esc(v.ville?(v.ville+(v.pays?' ('+v.pays+')':'')):'')}"></label><div class="dd" id="dd" hidden></div></div>
   <label class="f">Numéro WhatsApp <span class="o">(privé : jamais montré aux membres)</span><input id="pw" type="tel" inputmode="tel" maxlength="20" placeholder="+33 6 12 34 56 78" required value="${esc(wa)}"></label>
   <label class="f">Présentation <span class="o">(600 car. max)</span><textarea id="pb2" maxlength="600" placeholder="Ce que tu fais, ce que tu proposes…">${esc(v.bio||'')}</textarea></label>
@@ -179,7 +199,7 @@ async function profilForm(creation){
     const sv=$('#sv');sv.disabled=true;m.className='msg';m.textContent='Enregistrement…';
     try{
       if(photo){const path=S.user.id+'/avatar-'+Date.now()+'.jpg';const up=await sb.storage.from('reseau-photos').upload(path,photo,{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;photoUrl=sb.storage.from('reseau-photos').getPublicUrl(path).data.publicUrl}
-      const row={user_id:S.user.id,prenom,categorie:$('#pc').value,titre:$('#pt').value.trim()||null,bio:$('#pb2').value.trim()||null,ville:geo.ville,pays:geo.pays,lat:geo.lat,lng:geo.lng,photo_url:photoUrl,cherche:[...cherche]};
+      const row={user_id:S.user.id,prenom,categorie:$('#pc').value,titre:$('#pt').value.trim()||null,bio:$('#pb2').value.trim()||null,ville:geo.ville,pays:geo.pays,lat:geo.lat,lng:geo.lng,photo_url:photoUrl,cherche:[...cherche],nb_projets:Math.max(0,Math.min(99,parseInt($('#pj').value)||0))};
       const a=await sb.from('reseau_profils').upsert(row);if(a.error)throw a.error;
       const b=await sb.from('reseau_prives').upsert({user_id:S.user.id,whatsapp:w,email:S.user.email});if(b.error)throw b.error;
       const r=await sb.from('reseau_profils').select('*').eq('user_id',S.user.id).single();S.prof=r.data;
@@ -194,38 +214,69 @@ function shell(tab){S.tab=tab;S.chat=null;
   refreshBadge();({annuaire:annuaire,messages:messages,profil:profilView})[tab]()}
 async function refreshBadge(){const r=await sb.rpc('reseau_non_lus');S.unread=r.data||0;const n=$('#nb');if(n){n.hidden=!S.unread;n.textContent=S.unread}}
 
-/* ───── Annuaire ───── */
-const F={cat:'',q:'',rayon:'',gps:null,items:[],more:false};
+/* ───── Annuaire (façon Netflix) ───── */
+const F={cat:'',q:'',rayon:'',gps:null,items:[],more:false,all:[]};
+const TEINTES=['#0b3d2e,#14775a','#6b4e16,#c8a24a','#1d3557,#3d6ea8','#5a1f3a,#a8456f','#2f4f2f,#6a9a4a','#3b2a5c,#7b5fb0','#7a3412,#d9803a','#124a52,#2f9aa6','#4a3b2a,#9a7b55','#1f4d3a,#4fae85','#553030,#b05a5a','#2a3d55,#5d82ad'];
+const kmT=d=>d==null?'':(d<10?d.toFixed(1):Math.round(d))+' km';
+const noteT=p=>p.nb_avis?`<span class="st">★ ${(+p.note_moy).toFixed(1)}</span><span class="su2"> (${p.nb_avis})</span>`:'<span class="su2">Nouveau</span>';
+const exB=p=>p.demo?'<span class="ex">Exemple</span>':'';
+function reg(p){F.all.push(p);return F.all.length-1}
+function carte(p){const k=reg(p);return`<button class="cd" data-k="${k}"><div class="ph">${p.photo_url?`<img src="${esc(p.photo_url)}" alt="" loading="lazy">`:`<span>${esc((p.prenom||'?').slice(0,1).toUpperCase())}</span>`}${exB(p)}${p.distance_km!=null?`<em>${kmT(p.distance_km)}</em>`:''}</div><b>${esc(p.prenom)}</b><span class="su">${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}</span><span class="nt">${noteT(p)}</span></button>`}
 function annuaire(){
+  const home=!F.cat&&!F.q&&!F.rayon;
   $('#vw').innerHTML=`<div class="top"><b>🇩🇿 Réseau DZ</b><span class="sp"></span><button class="btn s" id="gp" title="Autour de moi">📍</button></div>
   <div id="in"></div>
-  <div class="chips" id="cc"><button class="chip ${F.cat===''?'on':''}" data-c="">Tous</button>${S.cats.map(c=>`<button class="chip ${F.cat===c.slug?'on':''}" data-c="${esc(c.slug)}">${esc(c.emoji)} ${esc(c.nom)}</button>`).join('')}</div>
   <div class="tools"><input id="q" type="search" placeholder="Nom, métier, ville…" value="${esc(F.q)}"><select id="ra"><option value="">Partout</option>${[10,25,50,100,300,1000].map(k=>`<option value="${k}" ${F.rayon==k?'selected':''}>≤ ${k} km</option>`).join('')}</select></div>
-  <div class="list" id="ls"></div>`;
+  <div class="chips" id="cc"><button class="chip ${F.cat===''?'on':''}" data-c="">Tous</button>${S.cats.map(c=>`<button class="chip ${F.cat===c.slug?'on':''}" data-c="${esc(c.slug)}">${esc(c.emoji)} ${esc(c.nom)}</button>`).join('')}</div>
+  <div id="hm"></div><div class="list" id="ls" ${home?'hidden':''}></div>`;
   installBanner();
   $$('#cc .chip').forEach(c=>c.onclick=()=>{F.cat=c.dataset.c;annuaire()});
-  let t;$('#q').oninput=e=>{F.q=e.target.value.trim();clearTimeout(t);t=setTimeout(()=>charger(true),300)};
-  $('#ra').onchange=e=>{F.rayon=e.target.value;charger(true)};
-  $('#gp').onclick=()=>{if(!navigator.geolocation)return toast('Localisation indisponible');navigator.geolocation.getCurrentPosition(p=>{F.gps={lat:p.coords.latitude,lng:p.coords.longitude};toast('Distances calculées depuis ta position');charger(true)},()=>toast('Autorise la localisation pour utiliser cette option'))};
-  charger(true)}
+  let t;$('#q').oninput=e=>{const was=!F.q&&!F.cat&&!F.rayon;F.q=e.target.value.trim();clearTimeout(t);t=setTimeout(()=>{(!F.q&&!F.cat&&!F.rayon)!==was?annuaire():(home?accueil():charger(true))},300)};
+  $('#ra').onchange=e=>{F.rayon=e.target.value;annuaire()};
+  $('#gp').onclick=()=>{if(!navigator.geolocation)return toast('Localisation indisponible');navigator.geolocation.getCurrentPosition(p=>{F.gps={lat:p.coords.latitude,lng:p.coords.longitude};toast('Distances calculées depuis ta position');annuaire()},()=>toast('Autorise la localisation pour utiliser cette option'))};
+  if(home)accueil();else charger(true)}
+const RANGEES=[['vues','🔥 Les plus en vue cette semaine'],['note','⭐ Les mieux notés'],['avis','💬 Les plus commentés'],['projets','🏗️ Les plus de projets réalisés'],['actif','🟢 Actifs récemment'],['recent','🆕 Derniers inscrits']];
+async function accueil(){
+  const hm=$('#hm');if(!hm)return;F.all=[];hm.innerHTML='<p class="empty">Chargement…</p>';
+  const o=F.gps||(S.prof&&S.prof.lat!=null?{lat:S.prof.lat,lng:S.prof.lng}:{});
+  const q=(tri,x)=>sb.rpc('reseau_annuaire',Object.assign({p_lat:o.lat??null,p_lng:o.lng??null,p_limit:12,p_tri:tri},x||{}));
+  const rs=await Promise.all([q('une',{p_limit:6}),...RANGEES.map(r=>q(r[0])),o.lat!=null?q('proche',{p_rayon:150}):Promise.resolve({data:[]})]);
+  if(rs[0].error){hm.innerHTML='<p class="empty">Erreur de chargement.</p>';return}
+  const une=rs[0].data||[],proche=rs[RANGEES.length+1].data||[];
+  if(!rs.slice(1,1+RANGEES.length).some(r=>(r.data||[]).length)&&!une.length){hm.innerHTML='<p class="empty">Personne pour l’instant.<br>Invite des membres 🙂</p>';return}
+  const row=(titre,d)=>d&&d.length?`<section class="rg"><h3>${titre}</h3><div class="hs">${d.map(carte).join('')}</div></section>`:'';
+  hm.innerHTML=(une.length?`<section class="rg"><div class="hs hero2">${une.map(p=>{const k=reg(p),c=TEINTES[(S.cats.findIndex(x=>x.slug===p.categorie)+12)%12];return`<button class="une" data-k="${k}" style="background:linear-gradient(150deg,${c})"><span class="lb">À la une</span>${exB(p)}<div class="av big">${p.photo_url?`<img src="${esc(p.photo_url)}" alt="">`:esc((p.prenom||'?').slice(0,1).toUpperCase())}</div><b>${esc(p.prenom)}</b><span>${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}</span><small>${p.ville?'📍 '+esc(p.ville):''} ${p.nb_avis?'· ★ '+(+p.note_moy).toFixed(1)+' ('+p.nb_avis+' avis)':''}</small></button>`}).join('')}</div></section>`:'')
+  +`<section class="rg"><h3>Parcourir par catégorie</h3><div class="hs">${S.cats.map((c,i)=>`<button class="big" data-c="${esc(c.slug)}" style="background:linear-gradient(150deg,${TEINTES[i%12]})"><i>${esc(c.emoji)}</i><b>${esc(c.nom)}</b></button>`).join('')}</div></section>`
+  +(proche.length?row('📍 Près de chez toi',proche):'')+RANGEES.map((r,i)=>row(r[1],rs[i+1].data)).join('');
+  $$('#hm .cd,#hm .une').forEach(b=>b.onclick=()=>fiche(F.all[+b.dataset.k]));
+  $$('#hm .big').forEach(b=>b.onclick=()=>{F.cat=b.dataset.c;annuaire()})}
 async function charger(reset){
   if(reset){F.items=[]}const ls=$('#ls');if(!ls)return;if(reset)ls.innerHTML='<p class="empty">Recherche…</p>';
   const o=F.gps||(S.prof&&S.prof.lat!=null?{lat:S.prof.lat,lng:S.prof.lng}:{});
   const r=await sb.rpc('reseau_annuaire',{p_cat:F.cat||null,p_q:F.q||null,p_lat:o.lat??null,p_lng:o.lng??null,p_rayon:F.rayon?+F.rayon:null,p_limit:24,p_offset:F.items.length});
   if(r.error){ls.innerHTML='<p class="empty">Erreur de chargement.</p>';return}
   F.items=F.items.concat(r.data||[]);F.more=(r.data||[]).length===24;
-  ls.innerHTML=F.items.length?F.items.map((p,i)=>`<button class="row" data-i="${i}" style="animation-delay:${Math.min(i,10)*25}ms">${avatar(p)}<div class="tx"><b>${esc(p.prenom)}</b><span class="su">${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}${p.ville?' · '+esc(p.ville):''}</span>${(p.cherche||[]).slice(0,2).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>${p.distance_km!=null?`<span class="km">${p.distance_km<10?p.distance_km.toFixed(1):Math.round(p.distance_km)} km</span>`:''}</button>`).join('')+(F.more?'<button class="btn w" id="mo">Voir plus</button>':''):'<p class="empty">Personne pour l’instant avec ces critères.<br>Élargis la distance ou invite des membres 🙂</p>';
+  ls.innerHTML=F.items.length?F.items.map((p,i)=>`<button class="row" data-i="${i}" style="animation-delay:${Math.min(i,10)*25}ms">${avatar(p)}<div class="tx"><b>${esc(p.prenom)} ${exB(p)}</b><span class="su">${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}${p.ville?' · '+esc(p.ville):''}</span><span class="nt">${noteT(p)}</span></div>${p.distance_km!=null?`<span class="km">${kmT(p.distance_km)}</span>`:''}</button>`).join('')+(F.more?'<button class="btn w" id="mo">Voir plus</button>':''):'<p class="empty">Personne pour l’instant avec ces critères.<br>Élargis la distance ou invite des membres 🙂</p>';
   $$('.row',ls).forEach(b=>b.onclick=()=>fiche(F.items[+b.dataset.i]));const mo=$('#mo');if(mo)mo.onclick=()=>charger(false)}
-function fiche(p){
+async function fiche(p){
+  if(!p)return;if(!p.demo)sb.rpc('reseau_vue',{p_id:p.user_id});
   const d=document.createElement('div');d.className='sheet';
-  d.innerHTML=`<div><div style="text-align:center">${avatar(p,true)}<h2 style="margin:10px 0 2px">${esc(p.prenom)}</h2><div style="color:var(--mut)">${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}</div><div style="color:var(--mut);font-size:12.5px">${p.ville?'📍 '+esc(p.ville)+(p.pays?' ('+esc(p.pays)+')':''):''}${p.distance_km!=null?' · '+Math.round(p.distance_km)+' km':''}</div></div>
-  ${p.bio?`<p style="white-space:pre-wrap;margin:14px 0">${esc(p.bio)}</p>`:''}${(p.cherche||[]).length?`<div style="margin:6px 0 14px"><b style="font-size:12px;color:var(--mut)">Cherche</b><br>${p.cherche.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>`:''}
-  <button class="btn p w" id="wr">💬 Écrire un message</button>
-  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn s d" id="bl" style="flex:1">Bloquer</button><button class="btn s d" id="sg" style="flex:1">Signaler</button><button class="btn s" id="cl" style="flex:1">Fermer</button></div></div>`;
+  d.innerHTML=`<div><div style="text-align:center">${avatar(p,true)}<h2 style="margin:10px 0 2px">${esc(p.prenom)} ${exB(p)}</h2><div style="color:var(--mut)">${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}</div><div style="color:var(--mut);font-size:12.5px">${p.ville?'📍 '+esc(p.ville)+(p.pays?' ('+esc(p.pays)+')':''):''}${p.distance_km!=null?' · '+kmT(p.distance_km):''}</div></div>
+  <div class="stats"><div><b>${p.nb_avis?'★ '+(+p.note_moy).toFixed(1):'—'}</b><span>${p.nb_avis||0} avis</span></div><div><b>${p.vues||0}</b><span>vues</span></div><div><b>${p.nb_projets||0}</b><span>projets</span></div></div>
+  ${p.bio?`<p style="white-space:pre-wrap;margin:12px 0">${esc(p.bio)}</p>`:''}${(p.cherche||[]).length?`<div style="margin:6px 0 12px"><b style="font-size:12px;color:var(--mut)">Cherche</b><br>${p.cherche.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>`:''}
+  ${p.demo?'<p class="demo-n">Profil d’exemple, fictif : il ne peut pas recevoir de message ni d’avis. De vrais membres arrivent !</p>':'<button class="btn p w" id="wr">💬 Écrire un message</button>'}
+  <div id="av"></div>
+  <div style="display:flex;gap:8px;margin-top:8px">${p.demo?'':'<button class="btn s d" id="bl" style="flex:1">Bloquer</button><button class="btn s d" id="sg" style="flex:1">Signaler</button>'}<button class="btn s" id="cl" style="flex:1">Fermer</button></div></div>`;
   document.body.appendChild(d);const fin=()=>d.remove();d.onclick=e=>{if(e.target===d)fin()};$('#cl',d).onclick=fin;
-  $('#wr',d).onclick=async()=>{const r=await sb.rpc('reseau_ouvrir',{p_avec:p.user_id});if(r.error){toast(r.error.message.includes('limite')?'Trop de nouvelles conversations aujourd’hui.':'Impossible d’ouvrir la conversation.');return}fin();chat(r.data,p)};
-  $('#bl',d).onclick=async()=>{if(!confirm('Bloquer '+p.prenom+' ? Vous ne vous verrez plus.'))return;await sb.from('reseau_blocages').insert({de:S.user.id,bloque:p.user_id});fin();toast('Bloqué');charger(true)};
-  $('#sg',d).onclick=async()=>{const m=prompt('Pourquoi signales-tu ce profil ?');if(!m)return;await sb.from('reseau_signalements').insert({de:S.user.id,contre:p.user_id,motif:m.slice(0,300)});toast('Merci, la modération a été prévenue')}}
+  const av=$('#av',d),lst=async()=>{const r=await sb.rpc('reseau_avis_liste',{p_profil:p.user_id});const a=r.data||[];
+    av.innerHTML=(a.length?`<b style="font-size:12px;color:var(--mut)">Avis</b>`+a.slice(0,5).map(x=>`<div class="avis"><b>${esc(x.prenom)}</b> <span class="st">${'★'.repeat(x.note)}</span><p>${esc(x.texte)}</p></div>`).join(''):'<p class="su2" style="text-align:center">Aucun avis pour l’instant.</p>')
+    +(p.demo?'':'<button class="btn s w" id="ad" style="margin-top:6px">✍️ Laisser un avis</button>');
+    const ad=$('#ad',d);if(ad)ad.onclick=()=>{ad.outerHTML=`<div class="box" style="margin:6px 0"><select id="nt"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Très bien</option><option value="3">★★★ Bien</option><option value="2">★★ Moyen</option><option value="1">★ Décevant</option></select><textarea id="tx" maxlength="400" placeholder="Ton expérience avec ${esc(p.prenom)}…" style="min-height:60px"></textarea><button class="btn p w" id="en" style="margin-top:6px">Publier</button></div>`;
+      $('#en',d).onclick=async()=>{const t=$('#tx',d).value.trim();if(t.length<3)return toast('Écris au moins quelques mots');const r=await sb.rpc('reseau_avis_ajouter',{p_profil:p.user_id,p_note:+$('#nt',d).value,p_texte:t});if(r.error)return toast('Il faut avoir un profil actif pour laisser un avis');toast('Merci pour ton avis');lst()}}};
+  lst();
+  const wr=$('#wr',d);if(wr)wr.onclick=async()=>{const r=await sb.rpc('reseau_ouvrir',{p_avec:p.user_id});if(r.error){toast(r.error.message.includes('limite')?'Trop de nouvelles conversations aujourd’hui.':'Impossible d’ouvrir la conversation.');return}fin();chat(r.data,p)};
+  const bl=$('#bl',d);if(bl)bl.onclick=async()=>{if(!confirm('Bloquer '+p.prenom+' ? Vous ne vous verrez plus.'))return;await sb.from('reseau_blocages').insert({de:S.user.id,bloque:p.user_id});fin();toast('Bloqué');annuaire()};
+  const sg=$('#sg',d);if(sg)sg.onclick=async()=>{const m=prompt('Pourquoi signales-tu ce profil ?');if(!m)return;await sb.from('reseau_signalements').insert({de:S.user.id,contre:p.user_id,motif:m.slice(0,300)});toast('Merci, la modération a été prévenue')}}
 
 /* ───── Messages ───── */
 async function messages(){
