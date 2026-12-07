@@ -239,6 +239,7 @@ const $=s=>document.querySelector(s);
 const app=$("#app"),nav=$("#nav");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 try{const sv=JSON.parse(localStorage.getItem("sdz")||"null");if(sv&&sv.ans){ans=sv.ans}}catch(e){}
+try{const _e=new URLSearchParams(location.search).get("e");if(_e&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(_e)&&!ans._email)ans._email=_e}catch(e){}
 const save=()=>{try{localStorage.setItem("sdz",JSON.stringify({ans}))}catch(e){}};
 
 function header(){
@@ -340,7 +341,7 @@ function finale(){
   <input type="text" id="pn" maxlength="60" placeholder="Ex : Samy, Yacine, Nour…" value="${esc(ans._prenom||"")}" oninput="ans._prenom=this.value;save()">
   <div style="height:10px"></div>
   <label style="font-size:13px;font-weight:700">E-mail <span style="font-weight:400;color:var(--mu)">(facultatif)</span></label>
-  <input type="email" id="em" maxlength="200" placeholder="Pour recevoir le bilan du sondage" value="${esc(ans._email||"")}" oninput="ans._email=this.value;save()">
+  <input type="email" id="em" maxlength="200" placeholder="Bilan du sondage + accès au Réseau DZ" value="${esc(ans._email||"")}" oninput="ans._email=this.value;save()">
   <p class="hint" style="margin-top:6px">Uniquement pour vous envoyer le bilan. Aucune obligation, vous pouvez laisser vide.</p>
   <input class="hpw" id="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="err" id="er"></div>
@@ -377,6 +378,7 @@ function thanks(p,mail){
     <div class="st"><b>🚀</b>Bilan publié<small>Pour toute la communauté</small></div>
   </div>
   <div class="note">${mail?"📬 Vous recevrez le bilan par e-mail dès sa publication.":"ℹ️ Vous n'avez pas laissé d'e-mail : repassez sur ce lien pour retrouver le bilan une fois publié."}</div>
+  <div class="note" style="background:linear-gradient(135deg,#E6F4EC,#fff);border:1px solid #bfe0cf;margin:10px 0"><b>🌍 Réseau DZ</b> — l'annuaire de la communauté : notaires, médecins, avocats, investisseurs… avec messagerie, gratuit.${mail?`<a class="btn" style="width:100%;margin-top:8px;display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="../reseau/?e=${encodeURIComponent(mail)}">Rejoindre le réseau →</a>`:`<br><small>Pour y entrer, refaites le sondage en laissant votre e-mail.</small>`}</div>
   <button class="btn" style="width:100%" onclick="share()">Partager le sondage 📲</button>
   <button class="btn ghost" style="width:100%;margin-top:8px" onclick="restart()">↺ Recommencer un nouveau sondage</button>
   <div class="foot">Mis à disposition par PaceApp, par la communauté, pour la communauté.</div></div>`;

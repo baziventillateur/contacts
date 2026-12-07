@@ -40,3 +40,7 @@ Liens directs : `#envois/<avenir|simples|campagnes|auto|histo>`, `#mail/nouveau`
 ## Sondage communauté
 
 `/sondage/` : sondage public (entrepreneuriat et retour en Algérie), réponses dans `public.sondage_communaute` (projet Supabase Malino). Admin : `/sondage/#admin` (code e-mail).
+
+## Réseau DZ
+
+`/reseau/` : annuaire + messagerie de la communauté (PWA), après le sondage. Connexion par code e-mail (fonction `reseau-code`, réservée aux e-mails ayant répondu au sondage). Tables `reseau_*` du projet Supabase Malino : profils (public, WhatsApp privé dans `reseau_prives`), conversations/messages (RPC `reseau_ouvrir` / `reseau_envoyer`, limites anti-spam), blocages, signalements, bucket `reseau-photos`. Filtre par distance : RPC `reseau_annuaire` (haversine, villes géocodées via Open-Meteo). Mail de notification de nouveau message : fonction `sondage` (action `msgnotif`, 1 mail max/heure/conversation, sans le texte). Admin : section « Réseau DZ » de `/sondage/admin/`.

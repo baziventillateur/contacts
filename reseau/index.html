@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réseau DZ — la communauté algérienne se connecte</title>
+<meta name="description" content="Trouve un notaire, un médecin, un avocat, un associé ou un investisseur de la communauté algérienne et écris-lui en direct. Gratuit, par la communauté, pour la communauté.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Réseau DZ">
+<meta property="og:title" content="Réseau DZ — la communauté algérienne se connecte">
+<meta property="og:description" content="Annuaire et messagerie de la communauté : notaires, médecins, avocats, investisseurs, entrepreneurs. Gratuit.">
+<meta property="og:image" content="https://contacts.paceapp.fr/sondage/og.jpg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fcfkfuqzgsmckkxqfwuo.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous">
+<style>
+:root{--g:#0b3d2e;--g2:#0f5a43;--g3:#E6F4EC;--gold:#c8a24a;--red:#d21034;--ink:#10241c;--mut:#5d7468;--line:#dbe7e0;--bg:#F3F7F4;--card:#fff;--sh:0 1px 0 rgba(11,61,46,.04),0 6px 18px rgba(11,61,46,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{min-height:100%;max-width:640px;margin:0 auto;position:relative}
+.hero{background:radial-gradient(120% 90% at 80% 0,#14775a 0,transparent 55%),linear-gradient(160deg,#0b3d2e,#07281e);color:#fff;border-radius:0 0 28px 28px;padding:calc(26px + env(safe-area-inset-top)) 20px 26px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.12)}
+.mark{width:58px;height:58px;border-radius:16px;margin:0 auto 10px;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:pop .6s cubic-bezier(.2,.9,.3,1.3)}
+.hero h1{margin:0;font-size:22px;letter-spacing:-.3px}.hero p{margin:6px auto 0;max-width:330px;color:#cfe7dc;font-size:13px}
+.free{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14);font-size:11.5px;color:#e9f6ef}
+.box{margin:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.box h2{margin:0 0 4px;font-size:16px}.box .sub{margin:0 0 12px;color:var(--mut);font-size:13px}
+label.f{display:block;margin:0 0 10px;font-size:12px;font-weight:600;color:var(--mut)}
+label.f>span.o{font-weight:400}
+input,select,textarea{width:100%;margin-top:4px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(15,90,67,.12)}
+textarea{min-height:84px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:#fff;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn.p{background:linear-gradient(180deg,#127052,#0b3d2e);border-color:#0b3d2e;color:#fff;box-shadow:0 3px 10px rgba(11,61,46,.25)}
+.btn.w{width:100%}.btn.s{height:30px;padding:0 10px;font-size:12px;border-radius:9px}.btn.d{color:#b42318;border-color:#f3c7c2}
+.btn:disabled{opacity:.55}.btn:active{transform:translateY(1px)}
+.btn.l{border:0;background:none;color:var(--g2);height:auto;padding:4px}
+.msg{min-height:18px;margin:8px 0 0;font-size:12.5px;color:var(--mut)}.msg.e{color:#b42318}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(243,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top b{font-size:15px}.top .sp{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 12px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:12.5px;font-weight:600;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.tools{display:flex;gap:6px;padding:0 12px 8px}.tools input,.tools select{margin:0;height:34px;padding:0 10px}.tools select{width:auto;max-width:120px}
+.list{padding:0 12px 90px;display:flex;flex-direction:column;gap:7px}
+.row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--sh);cursor:pointer;animation:up .35s both}
+.av{flex:none;width:44px;height:44px;border-radius:14px;background:var(--g3);color:var(--g);display:grid;place-items:center;font-weight:800;font-size:16px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}.av.big{width:84px;height:84px;border-radius:24px;font-size:30px}
+.row .tx{flex:1;min-width:0}.row b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .su{display:block;font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.km{flex:none;font-size:11.5px;font-weight:700;color:var(--g2);background:var(--g3);padding:2px 8px;border-radius:99px}
+.tag{display:inline-block;margin:2px 4px 0 0;padding:2px 8px;border-radius:99px;background:#FFF6DC;color:#7a5a00;font-size:11px;font-weight:600}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.empty{padding:30px 16px;text-align:center;color:var(--mut)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;max-width:640px;margin:0 auto;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;background:none;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:600;color:var(--mut);cursor:pointer;position:relative}
+nav.tabs button.on{color:var(--g)}nav.tabs i{font-style:normal;font-size:19px;line-height:1}
+nav.tabs .n{position:absolute;top:6px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(7,40,30,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both}
+.sheet>div{width:100%;max-width:640px;max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:slide .3s cubic-bezier(.2,.9,.3,1) both}
+.chat{display:flex;flex-direction:column;height:100dvh}
+.chat .msgs{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.b{max-width:80%;padding:7px 11px;border-radius:15px;background:#fff;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;animation:up .25s both}
+.b.me{align-self:flex-end;background:var(--g);border-color:var(--g);color:#fff;border-bottom-right-radius:5px}.b.ot{align-self:flex-start;border-bottom-left-radius:5px}
+.b small{display:block;margin-top:2px;font-size:10px;opacity:.65}
+.send{display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.send textarea{margin:0;min-height:38px;height:38px;max-height:110px;padding:8px 11px}
+.warn{margin:8px 12px 0;padding:7px 10px;border-radius:11px;background:#FFF6DC;color:#7a5a00;font-size:12px}
+.up{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sug{position:relative}.sug .dd{position:absolute;left:0;right:0;top:100%;z-index:4;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--sh);overflow:hidden}
+.sug .dd button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:9px 11px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--line)}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--mut);margin:6px 0 10px}.ck input{width:auto;margin-top:2px}
+.toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:#10241c;color:#fff;padding:9px 14px;border-radius:12px;font-size:13px;max-width:88%;animation:up .25s both}
+.inst{margin:10px 14px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#fff,#E6F4EC);border:1px solid var(--line);display:flex;gap:10px;align-items:center;font-size:12.5px}.inst .tx{flex:1}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slide{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.5) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p class="empty">Chargement…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script>
+const VERSION='1.0.0';
+const SB_URL='https://fcfkfuqzgsmckkxqfwuo.supabase.co',SB_KEY='sb_publishable_a3SNrQOSCH20T5sKsJxuAA_s7H4yCSR';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'reseau-auth'}});
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={user:null,prof:null,cats:[],sond:null,tab:'annuaire',unread:0,chat:null};
+const BESOINS=['Un investisseur','Un(e) associé(e)','Un mentor / conseil','Un contact local de confiance','Aide juridique / administrative','Un financement','Une formation','Des clients','Des talents à recruter'];
+const MAPCAT={'BTP / immobilier':'immobilier','Commerce / vente':'commerce','Santé':'medecin','Tech / numérique':'tech','Finance / compta / droit':'finance','Éducation / formation':'formation','Artisanat':'artisan'};
+const catOf=s=>S.cats.find(c=>c.slug===s)||{nom:'Autre',emoji:'✨'};
+const ini=n=>(n||'?').trim().slice(0,1).toUpperCase();
+const avatar=(p,big)=>`<div class="av ${big?'big':''}">${p&&p.photo_url?`<img src="${esc(p.photo_url)}" alt="" loading="lazy">`:esc(ini(p&&p.prenom))}</div>`;
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+const hhmm=d=>{d=new Date(d);const n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})};
+const call=(fn,body)=>fetch(SB_URL+'/functions/v1/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>({}));
+
+/* ───── Connexion ───── */
+let LOGIN_MAIL=localStorage.getItem('rz-mail')||new URLSearchParams(location.search).get('e')||'';
+function hero(){return `<div class="hero"><div class="mark">🇩🇿</div><h1>Réseau DZ</h1><p>Trouve un notaire, un médecin, un avocat, un associé ou un investisseur de la communauté — et écris-lui.</p><span class="free">Gratuit · par la communauté, pour la communauté · PaceApp</span></div>`}
+function loginView(step,msg){
+  app.innerHTML=`${hero()}<form class="box" id="lf" autocomplete="on"><h2>${step==='code'?'Entre ton code':'Connexion'}</h2>
+  ${step==='code'?`<p class="sub">Code envoyé à <b>${esc(LOGIN_MAIL)}</b> (pense aux spams).</p><label class="f">Code reçu par e-mail<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></label><button class="btn p w">Valider</button><button type="button" class="btn l" id="back">Changer d’e-mail</button>`
+  :`<p class="sub">Utilise l’e-mail que tu as donné à la fin du sondage. Pas encore répondu ? <a href="../sondage/">Fais le sondage</a> (2 minutes).</p><label class="f">E-mail<input id="mail" type="email" autocomplete="email" placeholder="ton@email.com" value="${esc(LOGIN_MAIL)}"></label><button class="btn p w">Recevoir mon code</button>`}
+  <p class="msg" id="msg">${esc(msg||'')}</p></form>`;
+  const b=$('#back');if(b)b.onclick=()=>loginView('mail');
+  $('#lf').onsubmit=async e=>{e.preventDefault();const m=$('#msg');m.className='msg';
+    if(step!=='code'){LOGIN_MAIL=$('#mail').value.trim().toLowerCase();if(!LOGIN_MAIL)return;m.textContent='Envoi…';
+      const r=await call('reseau-code',{email:LOGIN_MAIL});
+      if(r.ok||r.error==='trop_vite'){localStorage.setItem('rz-mail',LOGIN_MAIL);return loginView('code',r.ok?'':'Un code vient déjà d’être envoyé.')}
+      if(r.error==='sondage'){m.className='msg e';m.innerHTML='Cet e-mail n’a pas encore répondu au sondage. <a href="../sondage/?e='+encodeURIComponent(LOGIN_MAIL)+'">Répondre maintenant →</a>';return}
+      m.className='msg e';m.textContent=r.error==='trop_de_demandes'?'Trop de demandes, réessaie dans une heure.':'Envoi impossible, réessaie dans un instant.';return}
+    const code=$('#code').value.replace(/\D/g,'');let r={error:1};
+    for(const t of['email','magiclink','signup']){r=await sb.auth.verifyOtp({email:LOGIN_MAIL,token:code,type:t});if(!r.error)break}
+    if(r.error){m.className='msg e';m.textContent='Code incorrect ou expiré.';return}
+    boot()}}
+
+/* ───── Démarrage ───── */
+async function boot(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('th')){const r=await sb.auth.verifyOtp({token_hash:q.get('th'),type:q.get('ty')||'magiclink'});history.replaceState(null,'',location.pathname+location.hash);if(r.error)toast('Lien expiré : demande un nouveau code.')}
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session)return loginView('mail');
+  S.user=session.user;
+  const[cats,ok]=await Promise.all([sb.from('reseau_categories').select('*').order('ordre'),sb.rpc('reseau_ok')]);
+  S.cats=cats.data||[];
+  if(!ok.data){app.innerHTML=`${hero()}<div class="box"><h2>Une dernière étape</h2><p class="sub">Pour entrer, il faut avoir répondu au sondage avec <b>${esc(S.user.email)}</b>.</p><a class="btn p w" href="../sondage/?e=${encodeURIComponent(S.user.email)}">Faire le sondage</a><p class="msg"><button class="btn l" onclick="logout()">Changer de compte</button></p></div>`;return}
+  const[p,so]=await Promise.all([sb.from('reseau_profils').select('*').eq('user_id',S.user.id).maybeSingle(),sb.rpc('reseau_mon_sondage')]);
+  S.prof=p.data;S.sond=so.data;
+  if(!S.prof)return profilForm(true);
+  if(S.prof.statut==='suspendu'){app.innerHTML=`${hero()}<div class="box"><h2>Compte suspendu</h2><p class="sub">Ton profil a été suspendu par la modération. Écris à contact@paceapp.fr si tu penses que c’est une erreur.</p><button class="btn w" onclick="logout()">Déconnexion</button></div>`;return}
+  live();shell(location.hash==='#messages'?'messages':'annuaire');
+}
+async function logout(){try{await sb.auth.signOut()}catch(e){}S.user=S.prof=null;loginView('mail')}
+
+/* ───── Profil (création / modification) ───── */
+async function geoSearch(q){try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=6&language=fr&format=json');const j=await r.json();return(j.results||[]).map(x=>({ville:x.name,reg:x.admin1||'',pays:x.country_code||'',lat:x.latitude,lng:x.longitude}))}catch(e){return[]}}
+function resize(file){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,480,480);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',.82)};im.onerror=ko;im.src=URL.createObjectURL(file)})}
+async function profilForm(creation){
+  const p=S.prof||{},rep=(S.sond&&S.sond.reponses)||{};
+  let pre={};
+  if(creation){const sec=[].concat(rep.secteur||[]);const c=MAPCAT[sec.find(x=>MAPCAT[x])]||(rep.statut==='Chef d\'entreprise'?'entrepreneur':'autre');
+    pre={prenom:(S.sond&&S.sond.prenom)||'',categorie:c,cherche:[].concat(rep.besoin||[]).filter(x=>BESOINS.includes(x)),ville:typeof rep.ville==='string'?rep.ville:''}}
+  const v=Object.assign({},pre,p);let geo=p.lat!=null?{ville:p.ville,pays:p.pays,lat:p.lat,lng:p.lng}:null,photo=null,photoUrl=p.photo_url||null;const cherche=new Set(v.cherche||[]);
+  let wa='';if(!creation){const r=await sb.from('reseau_prives').select('whatsapp').eq('user_id',S.user.id).maybeSingle();wa=(r.data&&r.data.whatsapp)||''}
+  app.innerHTML=`${creation?hero():`<div class="top"><button class="btn s" id="bk">←</button><b>Modifier mon profil</b></div>`}
+  <form class="box" id="pf"><h2>${creation?'Crée ton profil':'Mon profil'}</h2><p class="sub">${creation?'Les autres membres le verront dans l’annuaire. Ton WhatsApp reste privé.':'Visible par les membres du réseau.'}</p>
+  <div class="up"><div id="pv">${avatar({photo_url:photoUrl,prenom:v.prenom},true)}</div><div><button type="button" class="btn s" id="pb">📷 ${photoUrl?'Changer':'Ajouter'} ma photo</button><input type="file" id="pi" accept="image/*" hidden><p class="msg" style="margin:4px 0 0">Visage ou logo — ça inspire confiance.</p></div></div>
+  <label class="f">Prénom ou pseudo<input id="pn" maxlength="40" required value="${esc(v.prenom||'')}"></label>
+  <label class="f">Je suis…<select id="pc">${S.cats.map(c=>`<option value="${esc(c.slug)}" ${c.slug===v.categorie?'selected':''}>${esc(c.emoji)} ${esc(c.nom)}</option>`).join('')}</select></label>
+  <label class="f">Titre / activité <span class="o">(ex. Notaire à Alger, Dev Flutter)</span><input id="pt" maxlength="80" value="${esc(v.titre||'')}"></label>
+  <div class="sug"><label class="f">Ville<input id="pv2" autocomplete="off" placeholder="Tape ta ville…" value="${esc(v.ville?(v.ville+(v.pays?' ('+v.pays+')':'')):'')}"></label><div class="dd" id="dd" hidden></div></div>
+  <label class="f">Numéro WhatsApp <span class="o">(privé : jamais montré aux membres)</span><input id="pw" type="tel" inputmode="tel" maxlength="20" placeholder="+33 6 12 34 56 78" required value="${esc(wa)}"></label>
+  <label class="f">Présentation <span class="o">(600 car. max)</span><textarea id="pb2" maxlength="600" placeholder="Ce que tu fais, ce que tu proposes…">${esc(v.bio||'')}</textarea></label>
+  <div class="f" style="font-size:12px;font-weight:600;color:var(--mut)">Je cherche</div><div id="ch" style="margin:2px 0 10px">${BESOINS.map(b=>`<button type="button" class="chip ${cherche.has(b)?'on':''}" data-b="${esc(b)}" style="margin:0 5px 6px 0">${esc(b)}</button>`).join('')}</div>
+  ${creation?`<label class="ck"><input type="checkbox" id="ok"><span>J’accepte que mon profil (hors WhatsApp) soit visible des membres, et de recevoir des messages. Je peux tout supprimer à tout moment.</span></label>`:''}
+  <button class="btn p w" id="sv">${creation?'Entrer dans le réseau':'Enregistrer'}</button><p class="msg" id="msg"></p></form>`;
+  const bk=$('#bk');if(bk)bk.onclick=()=>shell('profil');
+  $('#pb').onclick=()=>$('#pi').click();
+  $('#pi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{photo=await resize(f);$('#pv').innerHTML=`<div class="av big"><img src="${URL.createObjectURL(photo)}" alt=""></div>`}catch(x){toast('Image illisible')}};
+  $$('#ch .chip').forEach(c=>c.onclick=()=>{const b=c.dataset.b;cherche.has(b)?cherche.delete(b):cherche.add(b);c.classList.toggle('on')});
+  let tm;$('#pv2').oninput=e=>{geo=null;clearTimeout(tm);const q=e.target.value.trim(),dd=$('#dd');if(q.length<2){dd.hidden=true;return}
+    tm=setTimeout(async()=>{const r=await geoSearch(q);dd.innerHTML=r.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.ville)}${x.reg?', '+esc(x.reg):''} (${esc(x.pays)})</button>`).join('')||'<button type="button" disabled>Aucun résultat</button>';dd.hidden=false;
+      $$('button[data-i]',dd).forEach(b=>b.onclick=()=>{const x=r[+b.dataset.i];geo={ville:x.ville,pays:x.pays,lat:x.lat,lng:x.lng};$('#pv2').value=x.ville+' ('+x.pays+')';dd.hidden=true})},300)};
+  $('#pf').onsubmit=async e=>{e.preventDefault();const m=$('#msg');m.className='msg e';
+    const prenom=$('#pn').value.trim(),w=$('#pw').value.replace(/[\s.\-()]/g,'');
+    if(prenom.length<2)return m.textContent='Prénom trop court.';
+    if(!/^\+?\d{9,15}$/.test(w))return m.textContent='Numéro WhatsApp invalide (ex. +33612345678 ou +213550123456).';
+    if(!geo)return m.textContent='Choisis ta ville dans la liste proposée (pour le filtre par distance).';
+    if(creation&&!$('#ok').checked)return m.textContent='Coche l’accord pour continuer.';
+    const sv=$('#sv');sv.disabled=true;m.className='msg';m.textContent='Enregistrement…';
+    try{
+      if(photo){const path=S.user.id+'/avatar-'+Date.now()+'.jpg';const up=await sb.storage.from('reseau-photos').upload(path,photo,{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;photoUrl=sb.storage.from('reseau-photos').getPublicUrl(path).data.publicUrl}
+      const row={user_id:S.user.id,prenom,categorie:$('#pc').value,titre:$('#pt').value.trim()||null,bio:$('#pb2').value.trim()||null,ville:geo.ville,pays:geo.pays,lat:geo.lat,lng:geo.lng,photo_url:photoUrl,cherche:[...cherche]};
+      const a=await sb.from('reseau_profils').upsert(row);if(a.error)throw a.error;
+      const b=await sb.from('reseau_prives').upsert({user_id:S.user.id,whatsapp:w,email:S.user.email});if(b.error)throw b.error;
+      const r=await sb.from('reseau_profils').select('*').eq('user_id',S.user.id).single();S.prof=r.data;
+      live();shell('annuaire');if(creation)setTimeout(()=>toast('Bienvenue dans le réseau 🇩🇿'),300)
+    }catch(x){sv.disabled=false;m.className='msg e';m.textContent='Erreur : '+(x.message||'réessaie')}};
+}
+
+/* ───── Coque + onglets ───── */
+function shell(tab){S.tab=tab;S.chat=null;
+  app.innerHTML=`<div id="vw"></div><nav class="tabs"><button data-t="annuaire"><i>🔎</i>Annuaire</button><button data-t="messages"><i>💬</i>Messages<span class="n" id="nb" hidden></span></button><button data-t="profil"><i>👤</i>Profil</button></nav>`;
+  $$('nav.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.onclick=()=>shell(b.dataset.t)});
+  refreshBadge();({annuaire:annuaire,messages:messages,profil:profilView})[tab]()}
+async function refreshBadge(){const r=await sb.rpc('reseau_non_lus');S.unread=r.data||0;const n=$('#nb');if(n){n.hidden=!S.unread;n.textContent=S.unread}}
+
+/* ───── Annuaire ───── */
+const F={cat:'',q:'',rayon:'',gps:null,items:[],more:false};
+function annuaire(){
+  $('#vw').innerHTML=`<div class="top"><b>🇩🇿 Réseau DZ</b><span class="sp"></span><button class="btn s" id="gp" title="Autour de moi">📍</button></div>
+  <div id="in"></div>
+  <div class="chips" id="cc"><button class="chip ${F.cat===''?'on':''}" data-c="">Tous</button>${S.cats.map(c=>`<button class="chip ${F.cat===c.slug?'on':''}" data-c="${esc(c.slug)}">${esc(c.emoji)} ${esc(c.nom)}</button>`).join('')}</div>
+  <div class="tools"><input id="q" type="search" placeholder="Nom, métier, ville…" value="${esc(F.q)}"><select id="ra"><option value="">Partout</option>${[10,25,50,100,300,1000].map(k=>`<option value="${k}" ${F.rayon==k?'selected':''}>≤ ${k} km</option>`).join('')}</select></div>
+  <div class="list" id="ls"></div>`;
+  installBanner();
+  $$('#cc .chip').forEach(c=>c.onclick=()=>{F.cat=c.dataset.c;annuaire()});
+  let t;$('#q').oninput=e=>{F.q=e.target.value.trim();clearTimeout(t);t=setTimeout(()=>charger(true),300)};
+  $('#ra').onchange=e=>{F.rayon=e.target.value;charger(true)};
+  $('#gp').onclick=()=>{if(!navigator.geolocation)return toast('Localisation indisponible');navigator.geolocation.getCurrentPosition(p=>{F.gps={lat:p.coords.latitude,lng:p.coords.longitude};toast('Distances calculées depuis ta position');charger(true)},()=>toast('Autorise la localisation pour utiliser cette option'))};
+  charger(true)}
+async function charger(reset){
+  if(reset){F.items=[]}const ls=$('#ls');if(!ls)return;if(reset)ls.innerHTML='<p class="empty">Recherche…</p>';
+  const o=F.gps||(S.prof&&S.prof.lat!=null?{lat:S.prof.lat,lng:S.prof.lng}:{});
+  const r=await sb.rpc('reseau_annuaire',{p_cat:F.cat||null,p_q:F.q||null,p_lat:o.lat??null,p_lng:o.lng??null,p_rayon:F.rayon?+F.rayon:null,p_limit:24,p_offset:F.items.length});
+  if(r.error){ls.innerHTML='<p class="empty">Erreur de chargement.</p>';return}
+  F.items=F.items.concat(r.data||[]);F.more=(r.data||[]).length===24;
+  ls.innerHTML=F.items.length?F.items.map((p,i)=>`<button class="row" data-i="${i}" style="animation-delay:${Math.min(i,10)*25}ms">${avatar(p)}<div class="tx"><b>${esc(p.prenom)}</b><span class="su">${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}${p.ville?' · '+esc(p.ville):''}</span>${(p.cherche||[]).slice(0,2).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>${p.distance_km!=null?`<span class="km">${p.distance_km<10?p.distance_km.toFixed(1):Math.round(p.distance_km)} km</span>`:''}</button>`).join('')+(F.more?'<button class="btn w" id="mo">Voir plus</button>':''):'<p class="empty">Personne pour l’instant avec ces critères.<br>Élargis la distance ou invite des membres 🙂</p>';
+  $$('.row',ls).forEach(b=>b.onclick=()=>fiche(F.items[+b.dataset.i]));const mo=$('#mo');if(mo)mo.onclick=()=>charger(false)}
+function fiche(p){
+  const d=document.createElement('div');d.className='sheet';
+  d.innerHTML=`<div><div style="text-align:center">${avatar(p,true)}<h2 style="margin:10px 0 2px">${esc(p.prenom)}</h2><div style="color:var(--mut)">${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}</div><div style="color:var(--mut);font-size:12.5px">${p.ville?'📍 '+esc(p.ville)+(p.pays?' ('+esc(p.pays)+')':''):''}${p.distance_km!=null?' · '+Math.round(p.distance_km)+' km':''}</div></div>
+  ${p.bio?`<p style="white-space:pre-wrap;margin:14px 0">${esc(p.bio)}</p>`:''}${(p.cherche||[]).length?`<div style="margin:6px 0 14px"><b style="font-size:12px;color:var(--mut)">Cherche</b><br>${p.cherche.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>`:''}
+  <button class="btn p w" id="wr">💬 Écrire un message</button>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn s d" id="bl" style="flex:1">Bloquer</button><button class="btn s d" id="sg" style="flex:1">Signaler</button><button class="btn s" id="cl" style="flex:1">Fermer</button></div></div>`;
+  document.body.appendChild(d);const fin=()=>d.remove();d.onclick=e=>{if(e.target===d)fin()};$('#cl',d).onclick=fin;
+  $('#wr',d).onclick=async()=>{const r=await sb.rpc('reseau_ouvrir',{p_avec:p.user_id});if(r.error){toast(r.error.message.includes('limite')?'Trop de nouvelles conversations aujourd’hui.':'Impossible d’ouvrir la conversation.');return}fin();chat(r.data,p)};
+  $('#bl',d).onclick=async()=>{if(!confirm('Bloquer '+p.prenom+' ? Vous ne vous verrez plus.'))return;await sb.from('reseau_blocages').insert({de:S.user.id,bloque:p.user_id});fin();toast('Bloqué');charger(true)};
+  $('#sg',d).onclick=async()=>{const m=prompt('Pourquoi signales-tu ce profil ?');if(!m)return;await sb.from('reseau_signalements').insert({de:S.user.id,contre:p.user_id,motif:m.slice(0,300)});toast('Merci, la modération a été prévenue')}}
+
+/* ───── Messages ───── */
+async function messages(){
+  const vw=$('#vw');vw.innerHTML=`<div class="top"><b>💬 Messages</b></div><div class="list" id="ls"><p class="empty">Chargement…</p></div>`;
+  const r=await sb.from('reseau_conversations').select('*').order('dernier_le',{ascending:false}).limit(100);
+  const cv=r.data||[];const ids=[...new Set(cv.map(c=>c.a===S.user.id?c.b:c.a))];
+  const pr=ids.length?(await sb.from('reseau_profils').select('user_id,prenom,titre,categorie,photo_url').in('user_id',ids)).data||[]:[];
+  const P=Object.fromEntries(pr.map(p=>[p.user_id,p]));const ls=$('#ls');if(!ls)return;
+  const vus=cv.filter(c=>c.dernier_de);
+  ls.innerHTML=vus.length?vus.map((c,i)=>{const o=c.a===S.user.id?c.b:c.a,p=P[o]||{prenom:'Membre'},lu=c.a===S.user.id?c.a_lu:c.b_lu,nl=c.dernier_de!==S.user.id&&(!lu||new Date(c.dernier_le)>new Date(lu));
+    return`<button class="row" data-i="${i}">${avatar(p)}<div class="tx"><b>${esc(p.prenom)}</b><span class="su" style="${nl?'color:var(--ink);font-weight:600':''}">${c.dernier_de===S.user.id?'Toi : ':''}${esc(c.dernier_texte||'')}</span></div><span class="su">${hhmm(c.dernier_le)}</span>${nl?'<span class="dot"></span>':''}</button>`}).join(''):'<p class="empty">Aucune conversation.<br>Va dans l’annuaire et écris à quelqu’un 👋</p>';
+  $$('.row',ls).forEach(b=>b.onclick=()=>{const c=vus[+b.dataset.i],o=c.a===S.user.id?c.b:c.a;chat(c.id,P[o]||{prenom:'Membre'})})}
+async function chat(conv,p){
+  S.chat={conv,seen:new Set()};
+  app.innerHTML=`<div class="chat"><div class="top"><button class="btn s" id="bk">←</button>${avatar(p)}<b>${esc(p.prenom)}</b></div><div class="warn">🔒 Ne partage jamais d’argent ni de papiers d’identité. Signale tout abus depuis la fiche du membre.</div><div class="msgs" id="ms"></div><form class="send" id="sf"><textarea id="tx" maxlength="1000" placeholder="Ton message…" rows="1"></textarea><button class="btn p" id="sn">Envoyer</button></form></div>`;
+  $('#bk').onclick=()=>shell('messages');
+  const r=await sb.from('reseau_messages').select('id,de,texte,cree_le').eq('conv',conv).order('id',{ascending:false}).limit(200);
+  (r.data||[]).reverse().forEach(addMsg);sb.rpc('reseau_lu',{p_conv:conv}).then(refreshBadge);
+  $('#tx').oninput=e=>{e.target.style.height='38px';e.target.style.height=Math.min(110,e.target.scrollHeight)+'px'};
+  $('#tx').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();$('#sf').requestSubmit()}};
+  $('#sf').onsubmit=async e=>{e.preventDefault();const t=$('#tx').value.trim();if(!t)return;const sn=$('#sn');sn.disabled=true;
+    const r=await sb.rpc('reseau_envoyer',{p_conv:conv,p_texte:t});sn.disabled=false;
+    if(r.error){toast(r.error.message.includes('limite')?'Doucement : trop de messages cette heure.':r.error.message.includes('bloque')?'Cette conversation est bloquée.':'Envoi impossible.');return}
+    $('#tx').value='';$('#tx').style.height='38px';addMsg({id:r.data,de:S.user.id,texte:t,cree_le:new Date().toISOString()});$('#tx').focus()}}
+function addMsg(m){if(!S.chat||S.chat.seen.has(m.id))return;S.chat.seen.add(m.id);const ms=$('#ms');if(!ms)return;
+  const d=document.createElement('div');d.className='b '+(m.de===S.user.id?'me':'ot');d.innerHTML=esc(m.texte)+`<small>${hhmm(m.cree_le)}</small>`;ms.appendChild(d);ms.scrollTop=ms.scrollHeight}
+let CH=null;
+function live(){if(CH||!S.user)return;
+  CH=sb.channel('rz-'+S.user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'reseau_messages'},pl=>{const m=pl.new;
+    if(S.chat&&S.chat.conv===m.conv){addMsg(m);if(m.de!==S.user.id)sb.rpc('reseau_lu',{p_conv:m.conv}).then(refreshBadge)}
+    else{refreshBadge();if(m.de!==S.user.id){toast('💬 Nouveau message');if(S.tab==='messages'&&!S.chat)messages()}}}).subscribe()}
+
+/* ───── Mon profil ───── */
+function profilView(){const p=S.prof;
+  $('#vw').innerHTML=`<div class="top"><b>👤 Mon profil</b></div>
+  <div class="box" style="text-align:center">${avatar(p,true)}<h2 style="margin:10px 0 2px">${esc(p.prenom)}</h2><div style="color:var(--mut)">${esc(catOf(p.categorie).emoji)} ${esc(p.titre||catOf(p.categorie).nom)}</div><div style="color:var(--mut);font-size:12.5px">📍 ${esc(p.ville||'')}</div>${p.bio?`<p style="white-space:pre-wrap;text-align:left;margin:12px 0 0">${esc(p.bio)}</p>`:''}
+  <div style="margin-top:12px;display:flex;gap:8px"><button class="btn p" style="flex:1" id="ed">Modifier</button><button class="btn" style="flex:1" id="lo">Déconnexion</button></div></div>
+  <div id="in"></div>
+  <div class="box"><h2>À propos</h2><p class="sub">Réseau DZ est mis à disposition gratuitement par PaceApp, par la communauté, pour la communauté. Ton numéro WhatsApp n’est jamais visible : on échange ici, par la messagerie.</p><p class="sub" style="margin:0"><a href="../sondage/">Refaire le sondage</a> · v${VERSION}</p></div>
+  <div class="box"><button class="btn s d" id="del">Supprimer mon profil et mes données</button></div>`;
+  installBanner();
+  $('#ed').onclick=()=>profilForm(false);$('#lo').onclick=logout;
+  $('#del').onclick=async()=>{if(!confirm('Supprimer définitivement ton profil et ton WhatsApp ? Tes conversations ne seront plus accessibles.'))return;await sb.from('reseau_profils').delete().eq('user_id',S.user.id);await sb.from('reseau_prives').delete().eq('user_id',S.user.id);S.prof=null;toast('Profil supprimé');profilForm(true)}}
+
+/* ───── Installation ───── */
+let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;installBanner()});
+function installBanner(){const z=$('#in');if(!z||z.innerHTML||localStorage.getItem('rz-inst')==='non'||matchMedia('(display-mode:standalone)').matches||navigator.standalone)return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(!DIP&&!ios)return;
+  z.innerHTML=`<div class="inst"><span style="font-size:22px">📲</span><div class="tx"><b>Installe Réseau DZ</b><br>${DIP?'Accès direct depuis ton écran d’accueil.':'Touche Partager puis « Sur l’écran d’accueil ».'} Tu seras prévenu par e-mail des nouveaux messages.</div>${DIP?'<button class="btn p s" id="ii">Installer</button>':''}<button class="btn l" id="in2">✕</button></div>`;
+  const i=$('#ii');if(i)i.onclick=async()=>{DIP.prompt();await DIP.userChoice;DIP=null;z.innerHTML=''};$('#in2').onclick=()=>{localStorage.setItem('rz-inst','non');z.innerHTML=''}}
+
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&S.user){S.user=null;CH=null;loginView('mail')}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+boot();
+</script>
+</body>
+</html>
